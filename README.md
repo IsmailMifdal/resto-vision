@@ -226,6 +226,26 @@ python -m restovision_edge --config config/edge.json --source ma_video.mp4 --pub
 # ou une caméra : --source rtsp://utilisateur:motdepasse@192.168.1.20/stream
 ```
 
+### Audit des caméras avant un pilote
+
+Le client envoie une capture de chaque caméra de la salle (routine A de `founder/ops.md`) :
+
+```bash
+cd edge
+python -m restovision_edge.audit captures/salle-1.jpg captures/salle-2.jpg
+python -m restovision_edge.audit --camera rtsp://utilisateur:motdepasse@192.168.1.20/stream1   # sur place
+python -m restovision_edge.audit captures/*.jpg --no-detect   # sans modèle : lumière et netteté seulement
+```
+
+Pour chaque caméra, l'outil vérifie :
+- la lumière : image trop sombre, contre-jour, image terne ;
+- la netteté ;
+- les tables, avec RF-DETR : combien sont vues, si elles sont coupées par le bord, si l'angle est trop rasant, si elles se masquent entre elles.
+
+Il donne un verdict : « OK », « OK avec réserves » (avec la liste) ou « Non adapté ». Pas de pilote sur une caméra
+« Non adapté ». Les images ne sont ni enregistrées ni envoyées, et l'adresse d'une caméra n'apparaît jamais dans
+le rapport. Les seuils sont des valeurs de départ, à ajuster après les premiers audits réels (`audit.py`).
+
 ### Dessiner les zones
 
 Lancer le boîtier avec `--preview-port 8090`, puis ouvrir la page **Zones** de l'application web sur le même

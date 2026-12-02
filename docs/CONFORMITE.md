@@ -42,6 +42,7 @@ Les champs propres à chaque type :
 ### Images sur le boîtier lui-même
 - **Aperçu de réglage** (`--preview-port`) : l'image annotée n'est servie que sur `127.0.0.1`, c'est-à-dire sur le boîtier lui-même. Elle sert à l'installation et au réglage des zones (`docs/INSTALLATION.md`).
 - **Enregistrement d'aperçu** (`--preview FICHIER.mp4`) : il écrit une vidéo annotée **sur le disque du boîtier**. Il est réservé au réglage, avec l'accord du client, et le fichier doit être effacé ensuite. **À encadrer dans le contrat.**
+- **Audit des caméras** (`python -m restovision_edge.audit`) : il lit une capture par caméra, ou une image du flux, et produit un rapport texte. Les images ne sont ni enregistrées ni envoyées.
 - **Images d'entraînement** (`edge/restovision_training`) : elles ne sont prises qu'avec l'accord du client, pendant un pilote. Les têtes sont floutées avant l'enregistrement. Les images restent sur le poste de travail et sont effacées après le pilote. **À encadrer dans le contrat.**
 
 ## 3. Ce que le serveur garde, et combien de temps
