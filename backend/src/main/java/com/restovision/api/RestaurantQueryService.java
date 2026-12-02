@@ -2,6 +2,7 @@ package com.restovision.api;
 
 import com.restovision.api.Dtos.LocationUpdate;
 import com.restovision.api.Dtos.ModeUpdate;
+import com.restovision.api.Dtos.ServiceHoursUpdate;
 import com.restovision.api.Dtos.PilotReportDto;
 import com.restovision.pilot.PilotReportService;
 import com.restovision.pilot.ServiceModeService;
@@ -135,6 +136,18 @@ public class RestaurantQueryService {
     @Transactional(readOnly = true)
     public PilotReportDto pilotReport(String restaurantCode) {
         return pilotReports.report(restaurant(restaurantCode), Instant.now());
+    }
+
+    /** Heures de service, pour l'alerte « boîtier hors ligne ». */
+    @Transactional
+    public RestaurantDto updateServiceHours(String restaurantCode, ServiceHoursUpdate update) {
+        Restaurant r = restaurant(restaurantCode);
+        try {
+            r.setServiceHours(update.serviceHours());
+        } catch (IllegalArgumentException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
+        }
+        return RestaurantDto.of(r);
     }
 
     /** Passe le restaurant en mode mesure (nouvelle mesure) ou en mode actif. */

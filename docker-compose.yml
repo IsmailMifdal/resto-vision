@@ -32,6 +32,8 @@ services:
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}   # facultatif : rapport du jour rédigé par IA
       SPRING_MAIL_HOST: mailpit                   # boîte de test : les e-mails restent sur ce poste
       SPRING_MAIL_PORT: 1025
+      OPS_EMAIL: ${OPS_EMAIL:-fondateur@restovision.local}   # alerte « boîtier hors ligne » (arrive dans Mailpit)
+      OPS_WEBHOOK_URL: ${OPS_WEBHOOK_URL:-}                  # facultatif : webhook Slack ou SMS
     ports: ["8080:8080"]
   # Boîte mail de test : capture les e-mails sans les envoyer. Lecture sur http://localhost:8025
   mailpit:

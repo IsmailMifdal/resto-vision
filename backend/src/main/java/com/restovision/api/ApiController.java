@@ -18,6 +18,7 @@ import java.time.ZoneId;
 import org.springframework.beans.factory.annotation.Value;
 import com.restovision.api.Dtos.LocationUpdate;
 import com.restovision.api.Dtos.ModeUpdate;
+import com.restovision.api.Dtos.ServiceHoursUpdate;
 import com.restovision.api.Dtos.RestaurantDto;
 import com.restovision.api.Dtos.WasteDayDto;
 import com.restovision.waste.WasteService;
@@ -172,6 +173,13 @@ public class ApiController {
     @PutMapping("/restaurant/mode")
     public RestaurantDto updateMode(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody ModeUpdate update) {
         return queries.updateMode(restaurantOf(jwt), update);
+    }
+
+    /** Heures de service du restaurant (« 11:30-14:30,19:00-22:30 »). Réservé au gérant. */
+    @PutMapping("/restaurant/service-hours")
+    public RestaurantDto updateServiceHours(@AuthenticationPrincipal Jwt jwt,
+                                            @Valid @RequestBody ServiceHoursUpdate update) {
+        return queries.updateServiceHours(restaurantOf(jwt), update);
     }
 
     /** Bilan avant/après du pilote : la période de mesure comparée à la période en mode actif. Réservé au gérant. */

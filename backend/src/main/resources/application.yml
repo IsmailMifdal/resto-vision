@@ -39,6 +39,12 @@ restovision:
     # Sans SPRING_MAIL_HOST, aucun e-mail ne part.
     from: ${MAIL_FROM:RestoVision <rapport@restovision.local>}
     report-cron: ${MAIL_REPORT_CRON:0 0 8 * * *}   # chaque matin à 8 h, le rapport de la veille
+  ops:
+    # Alerte « boîtier hors ligne » au fondateur : e-mail (avec le serveur d'envoi ci-dessus) et/ou webhook
+    # (POST JSON {"text": ...}, compatible Slack). Vide : la coupure est seulement écrite dans les journaux.
+    email: ${OPS_EMAIL:}
+    webhook-url: ${OPS_WEBHOOK_URL:}
+    offline-notice-after-seconds: ${OPS_OFFLINE_NOTICE_AFTER_SECONDS:300}   # 5 min hors ligne pendant le service
   report:
     anthropic-api-key: ${ANTHROPIC_API_KEY:}   # vide : le rapport est rédigé sans IA
     model: ${REPORT_MODEL:claude-opus-5-5}

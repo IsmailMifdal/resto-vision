@@ -301,6 +301,9 @@ une de ces variables : `DB_URL`, `DB_USER`, `DB_PASSWORD`, `JWT_SECRET` (32 cara
 - **Base** : le schéma est géré par Flyway (`backend/src/main/resources/db/migration`). Toute évolution passe
   par un nouveau fichier `V2__...sql`.
 - **Écrans en direct** : le WebSocket exige le jeton de connexion, et un écran ne reçoit que son restaurant.
+- **Boîtier hors ligne** : `OPS_EMAIL` (avec le serveur d'envoi `SPRING_MAIL_HOST`) et/ou `OPS_WEBHOOK_URL`
+  (POST JSON `{"text": ...}`, compatible Slack) préviennent l'éditeur quand un boîtier reste hors ligne plus de
+  5 minutes pendant les heures de service du restaurant (Réglages). Une notification à la coupure, une au retour.
 - **Broker MQTT** : `infra/mosquitto.prod.conf` et `infra/mosquitto.prod.acl` donnent un compte par boîtier,
   limité aux sujets de son restaurant, sur une liaison chiffrée. Côté boîtier, dans `edge.json` :
   `"mqtt": { "host": "...", "port": 8883, "tls": true, "username": "boitier-demo" }`, et le mot de passe dans

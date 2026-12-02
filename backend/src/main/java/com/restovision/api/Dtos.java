@@ -119,13 +119,16 @@ public final class Dtos {
      */
     public record RestaurantDto(String code, String name, Double latitude, Double longitude, ServiceMode mode,
                                 Instant modeSince, int measureDays, Instant measureEndsAt,
-                                Instant measureStartedAt, Instant measureEndedAt) {
+                                Instant measureStartedAt, Instant measureEndedAt, String serviceHours) {
         public static RestaurantDto of(Restaurant r) {
             return new RestaurantDto(r.getCode(), r.getName(), r.getLatitude(), r.getLongitude(), r.getMode(),
                     r.getModeSince(), r.getMeasureDays(), r.measureEndsAt(), r.getMeasureStartedAt(),
-                    r.getMeasureEndedAt());
+                    r.getMeasureEndedAt(), r.getServiceHours());
         }
     }
+
+    /** Heures de service : « 11:30-14:30,19:00-22:30 ». */
+    public record ServiceHoursUpdate(@NotBlank @jakarta.validation.constraints.Size(max = 100) String serviceHours) {}
 
     /**
      * Indicateurs d'une période du pilote, du `from` au `to`. Durées en secondes, null quand rien n'a été mesuré.

@@ -51,6 +51,10 @@ public class Restaurant {
 
     public static final int DEFAULT_MEASURE_DAYS = 7;
 
+    /** Heures de service, heure du restaurant : « 11:30-14:30,19:00-22:30 ». */
+    @Column(nullable = false, length = 100)
+    private String serviceHours = ServiceHours.DEFAULT;
+
     protected Restaurant() {}
 
     public Restaurant(String code, String name) {
@@ -65,6 +69,21 @@ public class Restaurant {
     public void setGroupCode(String groupCode) { this.groupCode = groupCode; }
     public Double getLatitude() { return latitude; }
     public Double getLongitude() { return longitude; }
+    public String getServiceHours() { return serviceHours; }
+
+    /** Enregistre les heures de service sous leur forme normalisée ; IllegalArgumentException si le texte est faux. */
+    public void setServiceHours(String text) {
+        this.serviceHours = ServiceHours.parse(text).text();
+    }
+
+    /** La salle tourne-t-elle à cette heure locale ? Des heures illisibles comptent comme « toujours ». */
+    public boolean inService(java.time.LocalTime time) {
+        try {
+            return ServiceHours.parse(serviceHours).contains(time);
+        } catch (IllegalArgumentException e) {
+            return true;
+        }
+    }
 
     public void setLocation(Double latitude, Double longitude) {
         this.latitude = latitude;
