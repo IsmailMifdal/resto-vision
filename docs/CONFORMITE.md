@@ -28,8 +28,8 @@ Les champs propres à chaque type :
 | --- | --- | --- |
 | `TABLE_STATE` | `state`, `previousState`, `persons`, `dishes` | La table change d'état (libre, clients en attente, servie, à débarrasser). On envoie le **nombre** de silhouettes et de pièces de vaisselle dans la zone. |
 | `QUEUE` | `persons`, `estimatedWaitSeconds` | Le **nombre** de personnes dans la file et l'attente estimée |
-| `EXIT` | `blocked`, `obstacles` | La sortie de secours est encombrée ou non, et le nombre d'objets dessus |
-| `PLATE_RETURN` | `servedFood`, `leftFood` | Au départ des clients, le nombre de plats servis et laissés sur la table |
+| `EXIT` | `blocked`, `obstacles` | La sortie de secours est encombrée ou non, et le nombre d'objets dessus. **Seulement si `features.exit` est activé** (coupé par défaut). |
+| `PLATE_RETURN` | `servedFood`, `leftFood` | Au départ des clients, le nombre de plats servis et laissés sur la table. **Seulement si `features.plateWaste` est activé** (coupé par défaut). |
 | `LAYOUT` | `zones` (code, type, contour) | Le contour des zones dessinées sur l'image de la caméra : des coordonnées, pas l'image |
 | `HEARTBEAT` | `boxId`, `source`, `fps`, `version`, `uptimeSeconds`, `buffered`, `updateError` | Le signal de vie du boîtier, toutes les 30 s. `source` vaut « caméra », « vidéo » ou « simulateur », **jamais l'adresse de la caméra** (une URL RTSP contient souvent un mot de passe). |
 
@@ -102,5 +102,5 @@ Vérifié sur toute la chaîne :
 2. **Les salariés sont comptés.** Le comptage des silhouettes près d'une table ou dans la file inclut les serveurs présents dans la zone. Personne n'est identifié, mais l'information du CSE et des salariés reste nécessaire (article L. 2312-38 du Code du travail).
 3. **Signalement des fausses alertes** (section 5) : faut-il le garder, et pendant combien de temps (90 jours aujourd'hui) ?
 4. **Aperçu enregistré et images d'entraînement** (section 2) : les conditions d'usage à écrire dans le contrat.
-5. **Sortie de secours et hygiène.** La détection de sortie encombrée existe dans le code ; l'analyse « hygiène » est vide. Elles ne doivent pas être activées chez un client avant validation (condition du board).
+5. **Sortie de secours et hygiène.** La détection de sortie encombrée existe dans le code ; l'analyse « hygiène » est vide. Toutes deux sont **coupées par défaut**, sur le boîtier (`features` dans `edge.json`) comme sur le serveur (`FEATURE_EXIT`, `FEATURE_HYGIENE`). Elles ne doivent pas être activées chez un client avant validation (condition du board).
 6. **Durées de conservation** (section 3) et suppression des comptes à la fin du contrat.
