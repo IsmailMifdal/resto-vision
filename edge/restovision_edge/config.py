@@ -33,6 +33,11 @@ class EdgeConfig:
     confidence: float = 0.35
     fps: float = 5.0
     imgsz: int = 1280  # YOLO seulement : 640 est rapide mais rate la vaisselle vue de loin
+    # Fonctions hors de l'offre pilote « Zéro table oubliée », coupées par défaut (bloc "features" d'edge.json) :
+    # sortie de secours (à valider par un juriste), restes dans les assiettes, hygiène.
+    exit_enabled: bool = False
+    plate_waste_enabled: bool = False
+    hygiene_enabled: bool = False
     extra: dict = field(default_factory=dict)
 
     @property
@@ -43,6 +48,7 @@ class EdgeConfig:
 def load_config(path: str | Path) -> EdgeConfig:
     raw = json.loads(Path(path).read_text(encoding="utf-8"))
     mqtt, model = raw.get("mqtt", {}), raw.get("model", {})
+    features = raw.get("features") or {}
     zones = [Zone(z["id"], z["type"], tuple(tuple(p) for p in z["polygon"]), int(z.get("baselineDishes", 0)))
              for z in raw["zones"]]
     return EdgeConfig(
@@ -69,4 +75,7 @@ def load_config(path: str | Path) -> EdgeConfig:
         confidence=model.get("confidence", 0.35),
         fps=model.get("fps", 5.0),
         imgsz=model.get("imgsz", 1280),
+        exit_enabled=bool(features.get("exit", False)),
+        plate_waste_enabled=bool(features.get("plateWaste", False)),
+        hygiene_enabled=bool(features.get("hygiene", False)),
     )

@@ -39,6 +39,18 @@ restovision:
     # Sans SPRING_MAIL_HOST, aucun e-mail ne part.
     from: ${MAIL_FROM:RestoVision <rapport@restovision.local>}
     report-cron: ${MAIL_REPORT_CRON:0 0 8 * * *}   # chaque matin à 8 h, le rapport de la veille
+  features:
+    # Hors offre pilote « Zéro table oubliée » : coupées par défaut, en démo comme chez les pilotes.
+    exit: ${FEATURE_EXIT:false}           # sortie de secours, pas vendue avant validation par un juriste
+    roadmap: ${FEATURE_ROADMAP:false}     # page « À venir »
+    stock: ${FEATURE_STOCK:false}
+    waste: ${FEATURE_WASTE:false}         # restes dans les assiettes
+    forecast: ${FEATURE_FORECAST:false}   # prévision d'affluence
+    hygiene: ${FEATURE_HYGIENE:false}
+  retention:
+    # Durées de conservation (docs/CONFORMITE.md) : historique, alertes et rapports effacés après ces jours.
+    days: ${RETENTION_DAYS:400}
+    reporter-days: ${RETENTION_REPORTER_DAYS:90}   # compte qui a signalé une fausse alerte, détaché ensuite
   ops:
     # Alerte « boîtier hors ligne » au fondateur : e-mail (avec le serveur d'envoi ci-dessus) et/ou webhook
     # (POST JSON {"text": ...}, compatible Slack). Vide : la coupure est seulement écrite dans les journaux.

@@ -31,3 +31,13 @@ restovision:
     check-interval-ms: 3600000
   ops:
     check-interval-ms: 3600000
+  retention:
+    cron: "-"
+  # Les tests existants couvrent toutes les fonctions ; FeatureFlagsTest vérifie qu'elles sont coupées par défaut.
+  features:
+    exit: true
+    roadmap: true
+    stock: true
+    waste: true
+    forecast: true
+    hygiene: true

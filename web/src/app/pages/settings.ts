@@ -1,6 +1,7 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ApiService } from '../core/api.service';
+import { FeaturesService } from '../core/features';
 import { LiveService } from '../core/live.service';
 import { AlertRule, AlertType, Box, RestaurantSettings, ServiceMode, formatDuration } from '../core/models';
 import { SessionService } from '../core/session.service';
@@ -99,6 +100,7 @@ const RULES: Record<AlertType, { title: string; unit: string; sentence: (thresho
       </div>
     </div>
 
+    @if (features().forecast) {
     <div class="section">
       <div class="about">
         <h2>Position du restaurant</h2>
@@ -113,6 +115,7 @@ const RULES: Record<AlertType, { title: string; unit: string; sentence: (thresho
         @if (canEdit) { <button type="submit">Enregistrer la position</button> }
       </form>
     </div>
+    }
 
     <div class="section">
       <div class="about">
@@ -195,6 +198,8 @@ export class SettingsPage implements OnInit {
   readonly info = RULES;
 
   readonly live = inject(LiveService);
+  /** La position ne sert qu'à la météo de la prévision, hors offre pilote. */
+  readonly features = inject(FeaturesService).current;
   readonly rules = signal<AlertRule[]>([]);
   readonly place = signal<RestaurantSettings | null>(null);
   readonly error = signal<string | null>(null);

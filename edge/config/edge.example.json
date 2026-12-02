@@ -8,6 +8,7 @@
     "food": ["banana", "apple", "sandwich", "orange", "broccoli", "carrot", "hot dog", "pizza", "donut", "cake"],
     "obstacle": ["chair", "suitcase", "backpack", "handbag", "bench", "potted plant", "bicycle", "dining table"]
   },
+  "features": { "exit": false, "plateWaste": false, "hygiene": false },
   "stableSeconds": 5,
   "queue": { "secondsPerCustomer": 90 },
   "zones": [

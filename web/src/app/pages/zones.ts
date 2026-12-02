@@ -11,6 +11,7 @@ import {
 } from '../core/edge-config';
 import { ZoneType } from '../core/models';
 import { SessionService } from '../core/session.service';
+import { FeaturesService } from '../core/features';
 
 /** Outil d'installation : dessiner les tables et la file sur une image de la caméra,
  *  puis enregistrer le edge.json du boîtier. L'image ne quitte pas le navigateur. */
@@ -51,7 +52,7 @@ import { SessionService } from '../core/session.service';
           <div class="tools">
             <button [class.primary]="tool() === 'TABLE'" (click)="startDraft('TABLE')">+ Table</button>
             <button [class.primary]="tool() === 'QUEUE'" (click)="startDraft('QUEUE')">+ File d’attente</button>
-            <button [class.primary]="tool() === 'EXIT'" (click)="startDraft('EXIT')">+ Sortie de secours</button>
+            @if (features().exit) { <button [class.primary]="tool() === 'EXIT'" (click)="startDraft('EXIT')">+ Sortie de secours</button> }
             @if (tool()) {
               <button (click)="finishDraft()" [disabled]="draft().length < 3">Terminer la zone</button>
               <button (click)="undoPoint()" [disabled]="!draft().length">Retirer le dernier point</button>
@@ -104,7 +105,7 @@ import { SessionService } from '../core/session.service';
                 <select [value]="zone.type" (change)="patch(zi, { type: type($event) })" aria-label="Type de zone">
                   <option value="TABLE">Table</option>
                   <option value="QUEUE">File</option>
-                  <option value="EXIT">Sortie</option>
+                  @if (features().exit || zone.type === 'EXIT') { <option value="EXIT">Sortie</option> }
                 </select>
                 <button (click)="remove(zi, $event)" [attr.aria-label]="'Supprimer ' + zone.id">Supprimer</button>
               </div>
@@ -184,6 +185,8 @@ export class ZonesPage implements OnDestroy {
   private dragging: number | null = null;
   private justDragged = false;
 
+  /** La sortie de secours n'est pas dans l'offre pilote : on ne propose pas d'en dessiner une. */
+  readonly features = inject(FeaturesService).current;
   readonly boxUrl = signal('http://127.0.0.1:8090/frame.jpg');
   readonly imageUrl = signal<string | null>(null);
   readonly size = signal<{ width: number; height: number } | null>(null);
