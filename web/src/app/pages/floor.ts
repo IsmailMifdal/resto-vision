@@ -45,6 +45,12 @@ interface Placed {
       </div>
     </div>
     @if (live.error()) { <p class="error notice">{{ live.error() }}</p> }
+    @if (measureEnd(); as end) {
+      <p class="measure notice" role="status">
+        <strong>Mesure en cours, alertes désactivées.</strong>
+        Les tables sont suivies pour mesurer l’attente avant RestoVision ; les alertes reprennent {{ end }}.
+      </p>
+    }
 
     <div class="layout">
       <section class="card room" aria-label="Plan de salle" [class.stale]="silent()">
@@ -120,7 +126,7 @@ interface Placed {
                 }
               </li>
             } @empty {
-              <li class="empty">Rien à signaler. Une table qui attend trop longtemps apparaît ici.</li>
+              <li class="empty">{{ measureEnd() ? 'Aucune alerte pendant la mesure.' : 'Rien à signaler. Une table qui attend trop longtemps apparaît ici.' }}</li>
             }
           </ul>
         </section>
@@ -140,6 +146,8 @@ interface Placed {
   `,
   styles: `
     .notice { margin-bottom: 14px; }
+    .measure { padding: 12px 16px; border-radius: 12px; background: var(--raised); color: var(--muted); }
+    .measure strong { color: var(--text); font-weight: 600; margin-right: 4px; }
     .announce { display: flex; gap: 8px; flex-wrap: wrap; }
     .announce button { color: var(--muted); background: transparent; box-shadow: inset 0 0 0 1px var(--control); }
     .announce button.on { color: var(--text); background: var(--raised); box-shadow: none; }
@@ -211,6 +219,18 @@ export class FloorPage {
   readonly states = STATES;
   readonly labels = STATE_LABELS;
   readonly alertLabels = ALERT_LABELS;
+
+  /** En mode mesure : la date de reprise des alertes, en clair (« le mardi 19 janvier à 10:00 ») ; sinon null. */
+  readonly measureEnd = computed(() => {
+    const restaurant = this.live.restaurant();
+    if (restaurant?.mode !== 'MESURE') return null;
+    const end = restaurant.measureEndsAt ? new Date(restaurant.measureEndsAt) : null;
+    if (end && end.getTime() <= this.live.now()) return null;
+    return end
+      ? 'le ' + end.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })
+        + ' à ' + end.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
+      : 'au passage en mode actif';
+  });
 
   readonly silent = computed(() => (this.live.boxes() ?? []).some((box) => !box.online));
   readonly tables = computed(() => this.live.zones().filter((z) => z.type === 'TABLE'));

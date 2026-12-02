@@ -2,7 +2,7 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ApiService } from '../core/api.service';
 import { LiveService } from '../core/live.service';
-import { AlertRule, AlertType, Box, RestaurantSettings, formatDuration } from '../core/models';
+import { AlertRule, AlertType, Box, RestaurantSettings, ServiceMode, formatDuration } from '../core/models';
 import { SessionService } from '../core/session.service';
 
 const RULES: Record<AlertType, { title: string; unit: string; sentence: (threshold: string) => string }> = {
@@ -40,6 +40,37 @@ const RULES: Record<AlertType, { title: string; unit: string; sentence: (thresho
       </div>
     </div>
     @if (error()) { <p class="error notice">{{ error() }}</p> }
+
+    <div class="section">
+      <div class="about">
+        <h2>Mode du pilote</h2>
+        <p class="muted">Au début d’un pilote, RestoVision mesure l’attente pendant quelques jours sans prévenir l’équipe. C’est la période « avant » du bilan. Ensuite, les alertes sont activées.</p>
+      </div>
+      <div class="card panel">
+        @if (live.restaurant(); as r) {
+          @if (r.mode === 'MESURE') {
+            <p><strong>Mesure en cours, alertes désactivées.</strong></p>
+            <p class="muted small">Depuis le {{ day(r.modeSince) }}. Passage automatique en mode actif le {{ day(r.measureEndsAt) }}.</p>
+            @if (canEdit) { <button type="button" (click)="setMode('ACTIF')">Activer les alertes maintenant</button> }
+          } @else {
+            <p><strong>Mode actif : l’équipe reçoit les alertes.</strong></p>
+            @if (r.measureStartedAt && r.measureEndedAt) {
+              <p class="muted small">Dernière mesure : du {{ day(r.measureStartedAt) }} au {{ day(r.measureEndedAt) }}.</p>
+            }
+            @if (canEdit) {
+              <div class="threshold">
+                <button type="button" (click)="setMode('MESURE')">Commencer une mesure de</button>
+                <input class="num" type="number" min="1" max="60" [value]="measureDays()" (change)="days($event)" aria-label="Durée de la mesure en jours">
+                <span class="muted">jours</span>
+              </div>
+              <p class="muted small">Pendant la mesure, aucune alerte n’est envoyée à l’équipe.</p>
+            }
+          }
+        } @else {
+          <p class="muted">Chargement…</p>
+        }
+      </div>
+    </div>
 
     <div class="section">
       <div class="about">
@@ -167,6 +198,33 @@ export class SettingsPage implements OnInit {
       next: (rules) => this.rules.set(rules),
       error: () => this.error.set('Règles indisponibles. Vérifiez que le backend tourne.'),
     });
+  }
+
+  /** Durée de la prochaine mesure, en jours. */
+  readonly measureDays = signal(7);
+
+  days(event: Event): void {
+    const value = Math.floor(Number((event.target as HTMLInputElement).value));
+    if (value >= 1 && value <= 60) this.measureDays.set(value);
+  }
+
+  setMode(mode: ServiceMode): void {
+    this.api.updateMode(mode, mode === 'MESURE' ? this.measureDays() : null).subscribe({
+      next: (restaurant) => {
+        this.live.restaurant.set(restaurant);
+        this.saved.set(new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
+        this.error.set(null);
+      },
+      error: () => this.error.set('Le mode n’a pas pu être changé.'),
+    });
+  }
+
+  /** « mardi 12 janvier à 10:00 ». */
+  day(iso: string | null): string {
+    if (!iso) return '—';
+    const date = new Date(iso);
+    return date.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })
+      + ' à ' + date.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
   }
 
   saveLocation(event: Event): void {

@@ -27,3 +27,5 @@ restovision:
     check-interval-ms: 3600000
   demo:
     enabled: true
+  mode:
+    check-interval-ms: 3600000

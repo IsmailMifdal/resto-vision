@@ -7,12 +7,16 @@ import java.util.List;
 import com.restovision.domain.Alert;
 import com.restovision.domain.AlertRule;
 import com.restovision.domain.AlertType;
+import com.restovision.domain.Restaurant;
+import com.restovision.domain.ServiceMode;
 import com.restovision.domain.TableState;
 import com.restovision.domain.Zone;
 import com.restovision.domain.ZoneType;
 import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import java.time.Instant;
 import java.util.UUID;
 
@@ -87,8 +91,23 @@ public final class Dtos {
         }
     }
 
-    /** Réglages du restaurant visibles par l'application. */
-    public record RestaurantDto(String code, String name, Double latitude, Double longitude) {}
+    /**
+     * Réglages du restaurant visibles par l'application. `mode` : MESURE pendant la période sans alertes d'un
+     * pilote ; `measureEndsAt` : passage prévu en mode actif (nul hors mesure) ; `measureStartedAt` et
+     * `measureEndedAt` : la dernière période de mesure.
+     */
+    public record RestaurantDto(String code, String name, Double latitude, Double longitude, ServiceMode mode,
+                                Instant modeSince, int measureDays, Instant measureEndsAt,
+                                Instant measureStartedAt, Instant measureEndedAt) {
+        public static RestaurantDto of(Restaurant r) {
+            return new RestaurantDto(r.getCode(), r.getName(), r.getLatitude(), r.getLongitude(), r.getMode(),
+                    r.getModeSince(), r.getMeasureDays(), r.measureEndsAt(), r.getMeasureStartedAt(),
+                    r.getMeasureEndedAt());
+        }
+    }
+
+    /** Changement de mode. `measureDays` : durée d'une nouvelle mesure, 7 jours si absent. */
+    public record ModeUpdate(@NotNull ServiceMode mode, @Min(1) @Max(60) Integer measureDays) {}
 
     public record LocationUpdate(@jakarta.validation.constraints.DecimalMin("-90") @jakarta.validation.constraints.DecimalMax("90") Double latitude,
                                  @jakarta.validation.constraints.DecimalMin("-180") @jakarta.validation.constraints.DecimalMax("180") Double longitude) {}

@@ -1,6 +1,8 @@
 package com.restovision.api;
 
 import com.restovision.api.Dtos.LocationUpdate;
+import com.restovision.api.Dtos.ModeUpdate;
+import com.restovision.pilot.ServiceModeService;
 import com.restovision.api.Dtos.RestaurantDto;
 import com.restovision.api.Dtos.ForecastDto;
 import com.restovision.forecast.ForecastService;
@@ -44,11 +46,13 @@ public class RestaurantQueryService {
     private final HistoryService history;
     private final DailyReportService dailyReports;
     private final ForecastService forecasts;
+    private final ServiceModeService modes;
 
     public RestaurantQueryService(RestaurantRepository restaurants, ZoneRepository zones, AlertRepository alerts,
                                   AlertRuleRepository rules, StatsService stats, LiveNotifier notifier,
                                   HistoryService history, DailyReportService dailyReports,
-                                  ForecastService forecasts) {
+                                  ForecastService forecasts, ServiceModeService modes) {
+        this.modes = modes;
         this.restaurants = restaurants;
         this.zones = zones;
         this.alerts = alerts;
@@ -120,8 +124,13 @@ public class RestaurantQueryService {
 
     @Transactional(readOnly = true)
     public RestaurantDto restaurantSettings(String restaurantCode) {
-        Restaurant r = restaurant(restaurantCode);
-        return new RestaurantDto(r.getCode(), r.getName(), r.getLatitude(), r.getLongitude());
+        return RestaurantDto.of(restaurant(restaurantCode));
+    }
+
+    /** Passe le restaurant en mode mesure (nouvelle mesure) ou en mode actif. */
+    @Transactional
+    public RestaurantDto updateMode(String restaurantCode, ModeUpdate update) {
+        return modes.change(restaurant(restaurantCode), update.mode(), update.measureDays(), Instant.now());
     }
 
     /** Position du restaurant : les deux coordonnées ou aucune. */
@@ -132,7 +141,7 @@ public class RestaurantQueryService {
         }
         Restaurant r = restaurant(restaurantCode);
         r.setLocation(update.latitude(), update.longitude());
-        return new RestaurantDto(r.getCode(), r.getName(), r.getLatitude(), r.getLongitude());
+        return RestaurantDto.of(r);
     }
 
     @Transactional(readOnly = true)

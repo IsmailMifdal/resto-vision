@@ -154,11 +154,22 @@ export interface Forecast {
   similarWeatherDays: number;
 }
 
+/** Pilote : MESURE = tables suivies, aucune alerte envoyée (période « avant ») ; ACTIF = fonctionnement normal. */
+export type ServiceMode = 'MESURE' | 'ACTIF';
+
 export interface RestaurantSettings {
   code: string;
   name: string;
   latitude: number | null;
   longitude: number | null;
+  mode: ServiceMode;
+  modeSince: string | null;
+  measureDays: number;
+  /** Passage prévu en mode actif ; null hors mesure. */
+  measureEndsAt: string | null;
+  /** Dernière période de mesure, la période « avant » du bilan. */
+  measureStartedAt: string | null;
+  measureEndedAt: string | null;
 }
 
 /** Le rapport d'une journée, en phrases. */

@@ -88,7 +88,9 @@ public class AlertService {
     }
 
     private void apply(AlertRule rule, Zone zone, Instant now) {
-        boolean triggered = isTriggered(rule.getType(), rule.getThreshold(), zone, now);
+        // Mode mesure d'un pilote : les tables sont suivies, mais aucune alerte n'est créée ni envoyée.
+        boolean triggered = !zone.getRestaurant().isMeasuring(now)
+                && isTriggered(rule.getType(), rule.getThreshold(), zone, now);
         List<Alert> open = alerts.findByZoneAndTypeAndResolvedAtIsNull(zone, rule.getType());
         String restaurantCode = zone.getRestaurant().getCode();
         if (triggered && open.isEmpty()) {

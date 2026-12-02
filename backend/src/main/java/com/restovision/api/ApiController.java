@@ -5,6 +5,7 @@ import com.restovision.multisite.GroupComparisonService;
 import com.restovision.report.ReportMailer;
 import java.util.Map;
 import com.restovision.api.Dtos.LocationUpdate;
+import com.restovision.api.Dtos.ModeUpdate;
 import com.restovision.api.Dtos.RestaurantDto;
 import com.restovision.api.Dtos.WasteDayDto;
 import com.restovision.waste.WasteService;
@@ -130,6 +131,12 @@ public class ApiController {
     @PutMapping("/restaurant/location")
     public RestaurantDto updateLocation(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody LocationUpdate update) {
         return queries.updateLocation(restaurantOf(jwt), update);
+    }
+
+    /** Mode du pilote : MESURE (aucune alerte envoyée) ou ACTIF. Réservé au gérant. */
+    @PutMapping("/restaurant/mode")
+    public RestaurantDto updateMode(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody ModeUpdate update) {
+        return queries.updateMode(restaurantOf(jwt), update);
     }
 
     /** Affluence attendue heure par heure. Sans date : demain. */

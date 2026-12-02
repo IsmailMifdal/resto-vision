@@ -3,7 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { API_URL } from './config';
 import {
-  Alert, AlertRule, Box, Day, DaySummary, Dish, Forecast, Group, ImportResult, Ingredient, Order, Report, RestaurantSettings, Session, Stats, Stock, WasteDay, Zone,
+  Alert, AlertRule, Box, Day, DaySummary, Dish, Forecast, Group, ImportResult, Ingredient, Order, Report, RestaurantSettings, ServiceMode, Session, Stats, Stock, WasteDay, Zone,
 } from './models';
 
 @Injectable({ providedIn: 'root' })
@@ -76,6 +76,10 @@ export class ApiService {
   }
   restaurant(): Observable<RestaurantSettings> {
     return this.http.get<RestaurantSettings>(`${API_URL}/restaurant`);
+  }
+  /** MESURE commence une nouvelle mesure de `measureDays` jours ; ACTIF envoie de nouveau les alertes. */
+  updateMode(mode: ServiceMode, measureDays: number | null): Observable<RestaurantSettings> {
+    return this.http.put<RestaurantSettings>(`${API_URL}/restaurant/mode`, { mode, measureDays });
   }
   updateLocation(latitude: number | null, longitude: number | null): Observable<RestaurantSettings> {
     return this.http.put<RestaurantSettings>(`${API_URL}/restaurant/location`, { latitude, longitude });
