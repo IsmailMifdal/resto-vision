@@ -4,7 +4,14 @@ import com.restovision.api.Dtos.GroupDto;
 import com.restovision.multisite.GroupComparisonService;
 import com.restovision.report.ReportMailer;
 import java.util.Map;
+import com.restovision.FeatureFlags;
 import com.restovision.alert.AlertJournalService;
+import com.restovision.api.Dtos.PilotReportDto;
+import com.restovision.pilot.PilotReportPdf;
+import org.springframework.http.ContentDisposition;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import com.restovision.api.Dtos.FalseAlarmRequest;
 import com.restovision.api.Dtos.JournalDto;
 import java.time.Instant;
@@ -12,6 +19,7 @@ import java.time.ZoneId;
 import org.springframework.beans.factory.annotation.Value;
 import com.restovision.api.Dtos.LocationUpdate;
 import com.restovision.api.Dtos.ModeUpdate;
+import com.restovision.api.Dtos.ServiceHoursUpdate;
 import com.restovision.api.Dtos.RestaurantDto;
 import com.restovision.api.Dtos.WasteDayDto;
 import com.restovision.waste.WasteService;
@@ -56,12 +64,15 @@ public class ApiController {
     private final ReportMailer mailer;
     private final GroupComparisonService group;
     private final AlertJournalService journal;
+    private final FeatureFlags features;
     private final ZoneId journalZone;
 
     public ApiController(AuthService auth, RestaurantQueryService queries, BoxService boxes, WasteService waste,
                          ReportMailer mailer, GroupComparisonService group, AlertJournalService journal,
+                         FeatureFlags features,
                          @Value("${restovision.timezone:Europe/Paris}") String timezone) {
         this.journal = journal;
+        this.features = features;
         this.journalZone = ZoneId.of(timezone);
         this.mailer = mailer;
         this.group = group;
@@ -78,6 +89,12 @@ public class ApiController {
     @PostMapping("/auth/login")
     public LoginResponse login(@Valid @RequestBody LoginRequest request) {
         return auth.login(request.email(), request.password());
+    }
+
+    /** Les fonctions activées, pour masquer les écrans hors offre pilote. */
+    @GetMapping("/features")
+    public Map<String, Boolean> features() {
+        return features.asMap();
     }
 
     @GetMapping("/zones")
@@ -168,6 +185,29 @@ public class ApiController {
         return queries.updateMode(restaurantOf(jwt), update);
     }
 
+    /** Heures de service du restaurant (« 11:30-14:30,19:00-22:30 »). Réservé au gérant. */
+    @PutMapping("/restaurant/service-hours")
+    public RestaurantDto updateServiceHours(@AuthenticationPrincipal Jwt jwt,
+                                            @Valid @RequestBody ServiceHoursUpdate update) {
+        return queries.updateServiceHours(restaurantOf(jwt), update);
+    }
+
+    /** Bilan avant/après du pilote : la période de mesure comparée à la période en mode actif. Réservé au gérant. */
+    @GetMapping("/pilot/report")
+    public PilotReportDto pilotReport(@AuthenticationPrincipal Jwt jwt) {
+        return queries.pilotReport(restaurantOf(jwt));
+    }
+
+    /** Le même bilan sur une page PDF, à remettre au client. */
+    @GetMapping(value = "/pilot/report.pdf", produces = MediaType.APPLICATION_PDF_VALUE)
+    public ResponseEntity<byte[]> pilotReportPdf(@AuthenticationPrincipal Jwt jwt) {
+        PilotReportDto report = queries.pilotReport(restaurantOf(jwt));
+        return ResponseEntity.ok()
+                .header(HttpHeaders.CONTENT_DISPOSITION, ContentDisposition.attachment()
+                        .filename("bilan-pilote-" + report.restaurantCode() + ".pdf").build().toString())
+                .body(PilotReportPdf.render(report, journalZone));
+    }
+
     /** Affluence attendue heure par heure. Sans date : demain. */
     @GetMapping("/forecast")
     public ForecastDto forecast(@AuthenticationPrincipal Jwt jwt,
@@ -179,6 +219,10 @@ public class ApiController {
     @GetMapping("/waste")
     public WasteDayDto waste(@AuthenticationPrincipal Jwt jwt,
                              @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        if (!features.waste()) {
+            throw new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.NOT_FOUND,
+                    "Restes non inclus dans l'offre");
+        }
         return waste.day(restaurantOf(jwt), date);
     }
 

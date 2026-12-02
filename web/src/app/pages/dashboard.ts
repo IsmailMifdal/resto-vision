@@ -4,6 +4,7 @@ import { ServiceTimeline } from '../components/service-timeline';
 import { ApiService } from '../core/api.service';
 import { Day, DaySummary, Forecast, Report, WasteDay, clockTime, formatWait } from '../core/models';
 import { SessionService } from '../core/session.service';
+import { FeaturesService } from '../core/features';
 
 const minutes = (seconds: number) =>
   seconds >= 7200 ? `${Math.round(seconds / 360) / 10} h` : `${Math.round(seconds / 60)} min`;
@@ -205,6 +206,8 @@ const MINUTE_STEPS = [60, 120, 300, 600, 900, 1800];
 })
 export class DashboardPage implements OnInit, OnDestroy {
   private readonly api = inject(ApiService);
+  /** Prévision et restes : hors offre pilote, chargés seulement si la fonction est activée. */
+  private readonly features = inject(FeaturesService);
   private timer: ReturnType<typeof setInterval> | null = null;
 
   readonly percent = percent;
@@ -283,7 +286,11 @@ export class DashboardPage implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.loadWeek(true);
     this.api.mailAvailable().subscribe({ next: (mail) => this.mailAvailable.set(mail.available), error: () => undefined });
-    this.api.forecast().subscribe({ next: (forecast) => this.forecast.set(forecast), error: () => undefined });
+    this.features.load().subscribe((features) => {
+      if (features.forecast) {
+        this.api.forecast().subscribe({ next: (forecast) => this.forecast.set(forecast), error: () => undefined });
+      }
+    });
     // La journée en cours avance : on la relit toutes les 30 secondes.
     this.timer = setInterval(() => {
       if (this.isToday()) this.loadWeek(false);
@@ -404,12 +411,14 @@ export class DashboardPage implements OnInit, OnDestroy {
   }
 
   private loadDay(date: string): void {
-    this.api.waste(date).subscribe({
-      next: (waste) => {
-        if (this.selected() === date) this.waste.set(waste);
-      },
-      error: () => this.waste.set(null),
-    });
+    if (this.features.current().waste) {
+      this.api.waste(date).subscribe({
+        next: (waste) => {
+          if (this.selected() === date) this.waste.set(waste);
+        },
+        error: () => this.waste.set(null),
+      });
+    }
     this.api.report(date).subscribe({
       next: (report) => {
         if (this.selected() === date) this.report.set(report);

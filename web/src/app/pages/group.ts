@@ -1,5 +1,6 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { ApiService } from '../core/api.service';
+import { FeaturesService } from '../core/features';
 import { Group, Site, formatWait } from '../core/models';
 
 type Measure = 'wait' | 'occupancy' | 'leftovers';
@@ -40,7 +41,7 @@ const MEASURES: Record<Measure, MeasureInfo> = {
         <div class="card-head">
           <h2>Classement</h2>
           <div class="days" role="tablist" aria-label="Mesure comparée">
-            @for (key of measureKeys; track key) {
+            @for (key of measureKeys(); track key) {
               <button role="tab" [attr.aria-selected]="measure() === key" [class.on]="measure() === key" (click)="measure.set(key)">{{ measures[key].label }}</button>
             }
           </div>
@@ -66,7 +67,7 @@ const MEASURES: Record<Measure, MeasureInfo> = {
             <thead>
               <tr>
                 <th>Restaurant</th><th class="num">Tablées</th><th class="num">Attente moyenne</th><th class="num">Attente la plus longue</th>
-                <th class="num">Débarrassage</th><th class="num">Pic d’occupation</th><th class="num">Repas avec restes</th><th>Boîtiers</th>
+                <th class="num">Débarrassage</th><th class="num">Pic d’occupation</th>@if (features().waste) {<th class="num">Repas avec restes</th>}<th>Boîtiers</th>
               </tr>
             </thead>
             <tbody>
@@ -78,7 +79,7 @@ const MEASURES: Record<Measure, MeasureInfo> = {
                   <td class="num">{{ wait(site.longestWaitSeconds) }}</td>
                   <td class="num">{{ wait(site.averageToClearSeconds) }}</td>
                   <td class="num">{{ site.seatings ? percent(site.peakOccupancyRate) : '–' }}</td>
-                  <td class="num">{{ site.leftoverShare === null ? '–' : site.leftoverShare + ' %' }}</td>
+                  @if (features().waste) { <td class="num">{{ site.leftoverShare === null ? '–' : site.leftoverShare + ' %' }}</td> }
                   <td>{{ boxes(site) }}</td>
                 </tr>
               }
@@ -119,7 +120,10 @@ const MEASURES: Record<Measure, MeasureInfo> = {
 export class GroupPage implements OnInit {
   private readonly api = inject(ApiService);
   readonly measures = MEASURES;
-  readonly measureKeys = Object.keys(MEASURES) as Measure[];
+  /** Les restes ne font pas partie de l'offre pilote : leur mesure n'apparaît que si la fonction est activée. */
+  readonly features = inject(FeaturesService).current;
+  readonly measureKeys = computed(() =>
+    (Object.keys(MEASURES) as Measure[]).filter((key) => key !== 'leftovers' || this.features().waste));
 
   readonly group = signal<Group | null>(null);
   readonly days = signal(7);
