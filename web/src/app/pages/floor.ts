@@ -1,7 +1,9 @@
 import { Component, computed, inject } from '@angular/core';
 import { AnnouncerService } from '../core/announcer.service';
 import { LiveService } from '../core/live.service';
-import { Alert, STATE_LABELS, TableState, Zone, formatDuration } from '../core/models';
+import {
+  Alert, FALSE_ALARM_REASONS, FalseAlarmReason, STATE_LABELS, TableState, Zone, formatDuration,
+} from '../core/models';
 
 const STATES: TableState[] = ['EMPTY', 'WAITING', 'SERVED', 'TO_CLEAR'];
 const ALERT_LABELS: Record<Alert['type'], string> = {
@@ -119,11 +121,26 @@ interface Placed {
                   <strong>{{ alert.zoneCode }} · {{ alertLabels[alert.type] }}</strong>
                   <span class="num small faint">{{ alertDetail(alert) }}</span>
                 </div>
-                @if (alert.acknowledgedAt) {
-                  <span class="small faint">Pris en charge</span>
-                } @else {
-                  <button [class.primary]="alert.id === firstOpen()" (click)="live.acknowledge(alert)">Je m’en occupe</button>
-                }
+                <span class="actions">
+                  @if (alert.falseAlarmAt) {
+                    <span class="small faint">Fausse alerte{{ alert.falseAlarmReason ? ' · ' + reasons[alert.falseAlarmReason] : '' }}</span>
+                  } @else {
+                    @if (alert.acknowledgedAt) {
+                      <span class="small faint">Pris en charge</span>
+                    } @else {
+                      <button [class.primary]="alert.id === firstOpen()" (click)="live.acknowledge(alert)">Je m’en occupe</button>
+                    }
+                    <details class="false-alarm">
+                      <summary class="small">Fausse alerte</summary>
+                      <div class="reasons" role="group" [attr.aria-label]="'Motif de la fausse alerte ' + alert.zoneCode">
+                        @for (reason of reasonList; track reason) {
+                          <button class="quiet small" (click)="live.falseAlarm(alert, reason)">{{ reasons[reason] }}</button>
+                        }
+                        <button class="quiet small" (click)="live.falseAlarm(alert, null)">Sans motif</button>
+                      </div>
+                    </details>
+                  }
+                </span>
               </li>
             } @empty {
               <li class="empty">{{ measureEnd() ? 'Aucune alerte pendant la mesure.' : 'Rien à signaler. Une table qui attend trop longtemps apparaît ici.' }}</li>
@@ -198,6 +215,9 @@ interface Placed {
     .todo div { display: grid; }
     .todo strong { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .todo .done strong { color: var(--muted); font-weight: 400; }
+    .actions { display: grid; justify-items: end; gap: 4px; padding: 8px 0; }
+    summary { cursor: pointer; color: var(--muted); text-align: right; }
+    .reasons { display: flex; flex-wrap: wrap; justify-content: end; gap: 4px; margin-top: 6px; max-width: 220px; }
 
     .figure { font-size: 32px; line-height: 38px; font-weight: 600; }
     .figure span { font-size: 14px; font-weight: 400; color: var(--muted); }
@@ -219,6 +239,8 @@ export class FloorPage {
   readonly states = STATES;
   readonly labels = STATE_LABELS;
   readonly alertLabels = ALERT_LABELS;
+  readonly reasons = FALSE_ALARM_REASONS;
+  readonly reasonList = Object.keys(FALSE_ALARM_REASONS) as FalseAlarmReason[];
 
   /** En mode mesure : la date de reprise des alertes, en clair (« le mardi 19 janvier à 10:00 ») ; sinon null. */
   readonly measureEnd = computed(() => {

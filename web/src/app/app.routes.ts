@@ -3,6 +3,7 @@ import { authGuard } from './core/auth';
 import { DashboardPage } from './pages/dashboard';
 import { FloorPage } from './pages/floor';
 import { GroupPage } from './pages/group';
+import { JournalPage } from './pages/journal';
 import { LoginPage } from './pages/login';
 import { RoadmapPage } from './pages/roadmap';
 import { SettingsPage } from './pages/settings';
@@ -14,6 +15,7 @@ export const routes: Routes = [
   { path: 'salle', component: FloorPage, canActivate: [authGuard] },
   { path: 'service', component: DashboardPage, canActivate: [authGuard] },
   { path: 'groupe', component: GroupPage, canActivate: [authGuard] },
+  { path: 'journal', component: JournalPage, canActivate: [authGuard] },
   { path: 'stock', component: StockPage, canActivate: [authGuard] },
   { path: 'zones', component: ZonesPage, canActivate: [authGuard] },
   { path: 'reglages', component: SettingsPage, canActivate: [authGuard] },

@@ -3,7 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { API_URL } from './config';
 import {
-  Alert, AlertRule, Box, Day, DaySummary, Dish, Forecast, Group, ImportResult, Ingredient, Order, Report, RestaurantSettings, ServiceMode, Session, Stats, Stock, WasteDay, Zone,
+  Alert, AlertRule, Box, Day, DaySummary, Dish, FalseAlarmReason, Forecast, Group, ImportResult, Ingredient, Journal, Order, Report, RestaurantSettings, ServiceMode, Session, Stats, Stock, WasteDay, Zone,
 } from './models';
 
 @Injectable({ providedIn: 'root' })
@@ -24,6 +24,14 @@ export class ApiService {
   }
   acknowledge(id: string): Observable<Alert> {
     return this.http.post<Alert>(`${API_URL}/alerts/${id}/ack`, {});
+  }
+  /** Signale une fausse alerte ; le motif est facultatif. */
+  falseAlarm(id: string, reason: FalseAlarmReason | null): Observable<Alert> {
+    return this.http.post<Alert>(`${API_URL}/alerts/${id}/false-alarm`, { reason });
+  }
+  /** Journal des alertes du jour `from` au jour `to` inclus. */
+  journal(from: string, to: string): Observable<Journal> {
+    return this.http.get<Journal>(`${API_URL}/alerts/journal`, { params: { from, to } });
   }
   rules(): Observable<AlertRule[]> {
     return this.http.get<AlertRule[]>(`${API_URL}/alert-rules`);

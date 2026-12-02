@@ -4,6 +4,12 @@ import com.restovision.api.Dtos.GroupDto;
 import com.restovision.multisite.GroupComparisonService;
 import com.restovision.report.ReportMailer;
 import java.util.Map;
+import com.restovision.alert.AlertJournalService;
+import com.restovision.api.Dtos.FalseAlarmRequest;
+import com.restovision.api.Dtos.JournalDto;
+import java.time.Instant;
+import java.time.ZoneId;
+import org.springframework.beans.factory.annotation.Value;
 import com.restovision.api.Dtos.LocationUpdate;
 import com.restovision.api.Dtos.ModeUpdate;
 import com.restovision.api.Dtos.RestaurantDto;
@@ -49,9 +55,14 @@ public class ApiController {
     private final WasteService waste;
     private final ReportMailer mailer;
     private final GroupComparisonService group;
+    private final AlertJournalService journal;
+    private final ZoneId journalZone;
 
     public ApiController(AuthService auth, RestaurantQueryService queries, BoxService boxes, WasteService waste,
-                         ReportMailer mailer, GroupComparisonService group) {
+                         ReportMailer mailer, GroupComparisonService group, AlertJournalService journal,
+                         @Value("${restovision.timezone:Europe/Paris}") String timezone) {
+        this.journal = journal;
+        this.journalZone = ZoneId.of(timezone);
         this.mailer = mailer;
         this.group = group;
         this.boxes = boxes;
@@ -82,6 +93,24 @@ public class ApiController {
     @PostMapping("/alerts/{id}/ack")
     public AlertDto acknowledge(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id) {
         return queries.acknowledge(restaurantOf(jwt), id);
+    }
+
+    /** Signale une fausse alerte, avec un motif facultatif. Ouvert à toute l'équipe. */
+    @PostMapping("/alerts/{id}/false-alarm")
+    public AlertDto falseAlarm(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id,
+                               @RequestBody(required = false) FalseAlarmRequest request) {
+        return journal.markFalseAlarm(restaurantOf(jwt), id, request == null ? null : request.reason(),
+                jwt.getSubject(), Instant.now());
+    }
+
+    /** Journal des alertes du site sur une période (7 derniers jours par défaut). */
+    @GetMapping("/alerts/journal")
+    public JournalDto alertJournal(@AuthenticationPrincipal Jwt jwt,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to) {
+        LocalDate end = to == null ? LocalDate.now(journalZone) : to;
+        boolean manager = !"STAFF".equals(jwt.getClaimAsString("role"));
+        return journal.journal(restaurantOf(jwt), from == null ? end.minusDays(6) : from, end, manager);
     }
 
     @GetMapping("/alert-rules")

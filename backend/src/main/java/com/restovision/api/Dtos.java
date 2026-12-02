@@ -7,6 +7,7 @@ import java.util.List;
 import com.restovision.domain.Alert;
 import com.restovision.domain.AlertRule;
 import com.restovision.domain.AlertType;
+import com.restovision.domain.FalseAlarmReason;
 import com.restovision.domain.Restaurant;
 import com.restovision.domain.ServiceMode;
 import com.restovision.domain.TableState;
@@ -35,12 +36,32 @@ public final class Dtos {
     }
 
     public record AlertDto(UUID id, AlertType type, String zoneCode, String message,
-                           Instant createdAt, Instant acknowledgedAt, Instant resolvedAt) {
+                           Instant createdAt, Instant acknowledgedAt, Instant resolvedAt,
+                           Instant falseAlarmAt, FalseAlarmReason falseAlarmReason) {
         public static AlertDto of(Alert a) {
             return new AlertDto(a.getId(), a.getType(), a.getZone().getCode(), a.getMessage(),
-                    a.getCreatedAt(), a.getAcknowledgedAt(), a.getResolvedAt());
+                    a.getCreatedAt(), a.getAcknowledgedAt(), a.getResolvedAt(),
+                    a.getFalseAlarmAt(), a.getFalseAlarmReason());
         }
     }
+
+    /** Signalement d'une fausse alerte ; le motif est facultatif. */
+    public record FalseAlarmRequest(FalseAlarmReason reason) {}
+
+    /**
+     * Une alerte du journal du site. `reportedBy` : compte qui a signalé la fausse alerte, seulement pour le gérant
+     * (null pour l'équipe), et jamais repris dans un rapport ou un export.
+     */
+    public record JournalEntryDto(UUID id, AlertType type, String zoneCode, String message, Instant createdAt,
+                                  Instant acknowledgedAt, Instant resolvedAt, Instant falseAlarmAt,
+                                  FalseAlarmReason falseAlarmReason, String reportedBy) {}
+
+    /**
+     * Journal des alertes d'un site, du jour `from` au jour `to` inclus. `falseAlarmRate` : fausses / total,
+     * entre 0 et 1, null sans alerte sur la période.
+     */
+    public record JournalDto(LocalDate from, LocalDate to, int total, int falseAlarms, Double falseAlarmRate,
+                             List<JournalEntryDto> entries) {}
 
     public record AlertRuleDto(UUID id, AlertType type, int threshold, boolean enabled) {
         public static AlertRuleDto of(AlertRule r) {
