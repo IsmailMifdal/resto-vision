@@ -31,6 +31,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 /** Stock : lecture pour toute l'équipe, modifications réservées au gérant (voir SecurityConfig). */
 @RestController
+@org.springframework.boot.autoconfigure.condition.ConditionalOnProperty(name = "restovision.features.stock", havingValue = "true")
 @RequestMapping("/api/stock")
 public class StockController {
     private static final long MAX_FILE_BYTES = 2_000_000;

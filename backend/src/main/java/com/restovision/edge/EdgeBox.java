@@ -51,7 +51,14 @@ public class EdgeBox {
     @Column(name = "update_error", length = 200)
     private String updateError;
 
+    /** Le fondateur a été prévenu de la coupure en cours à cet instant ; nul hors coupure signalée. */
+    @Column(name = "offline_notice_at")
+    private Instant offlineNoticeAt;
+
     protected EdgeBox() {}
+
+    public Instant getOfflineNoticeAt() { return offlineNoticeAt; }
+    public void setOfflineNoticeAt(Instant offlineNoticeAt) { this.offlineNoticeAt = offlineNoticeAt; }
 
     public EdgeBox(Restaurant restaurant, String boxId) {
         this.restaurant = restaurant;

@@ -38,6 +38,17 @@ public class Alert {
 
     private Instant resolvedAt;
 
+    /** L'équipe a signalé une fausse alerte : quand, pourquoi (facultatif) et depuis quel compte. */
+    private Instant falseAlarmAt;
+
+    @Enumerated(EnumType.STRING)
+    @Column(length = 20)
+    private FalseAlarmReason falseAlarmReason;
+
+    /** Compte qui a signalé la fausse alerte. Visible du gérant dans le journal, jamais dans un rapport. */
+    @ManyToOne(fetch = FetchType.LAZY)
+    private AppUser falseAlarmBy;
+
     protected Alert() {}
 
     public Alert(Zone zone, AlertType type, String message, Instant createdAt) {
@@ -56,4 +67,24 @@ public class Alert {
     public void setAcknowledgedAt(Instant acknowledgedAt) { this.acknowledgedAt = acknowledgedAt; }
     public Instant getResolvedAt() { return resolvedAt; }
     public void setResolvedAt(Instant resolvedAt) { this.resolvedAt = resolvedAt; }
+    public Instant getFalseAlarmAt() { return falseAlarmAt; }
+    public FalseAlarmReason getFalseAlarmReason() { return falseAlarmReason; }
+    public AppUser getFalseAlarmBy() { return falseAlarmBy; }
+    public boolean isFalseAlarm() { return falseAlarmAt != null; }
+
+    /**
+     * Signale une fausse alerte. Elle est aussi prise en charge, pour ne plus être annoncée ; elle reste ouverte
+     * jusqu'à ce que la situation change, comme une alerte acquittée. Le premier signalement est gardé.
+     */
+    public void markFalseAlarm(Instant at, FalseAlarmReason reason, AppUser by) {
+        if (falseAlarmAt != null) {
+            return;
+        }
+        falseAlarmAt = at;
+        falseAlarmReason = reason;
+        falseAlarmBy = by;
+        if (acknowledgedAt == null) {
+            acknowledgedAt = at;
+        }
+    }
 }

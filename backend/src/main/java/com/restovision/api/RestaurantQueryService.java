@@ -1,6 +1,14 @@
 package com.restovision.api;
 
+import com.restovision.FeatureFlags;
+import com.restovision.domain.AlertType;
+import com.restovision.domain.ZoneType;
 import com.restovision.api.Dtos.LocationUpdate;
+import com.restovision.api.Dtos.ModeUpdate;
+import com.restovision.api.Dtos.ServiceHoursUpdate;
+import com.restovision.api.Dtos.PilotReportDto;
+import com.restovision.pilot.PilotReportService;
+import com.restovision.pilot.ServiceModeService;
 import com.restovision.api.Dtos.RestaurantDto;
 import com.restovision.api.Dtos.ForecastDto;
 import com.restovision.forecast.ForecastService;
@@ -44,11 +52,18 @@ public class RestaurantQueryService {
     private final HistoryService history;
     private final DailyReportService dailyReports;
     private final ForecastService forecasts;
+    private final ServiceModeService modes;
+    private final PilotReportService pilotReports;
+    private final FeatureFlags features;
 
     public RestaurantQueryService(RestaurantRepository restaurants, ZoneRepository zones, AlertRepository alerts,
                                   AlertRuleRepository rules, StatsService stats, LiveNotifier notifier,
                                   HistoryService history, DailyReportService dailyReports,
-                                  ForecastService forecasts) {
+                                  ForecastService forecasts, ServiceModeService modes,
+                                  PilotReportService pilotReports, FeatureFlags features) {
+        this.features = features;
+        this.modes = modes;
+        this.pilotReports = pilotReports;
         this.restaurants = restaurants;
         this.zones = zones;
         this.alerts = alerts;
@@ -67,7 +82,8 @@ public class RestaurantQueryService {
 
     @Transactional(readOnly = true)
     public List<ZoneDto> zones(String restaurantCode) {
-        return zones.findByRestaurantOrderByCodeAsc(restaurant(restaurantCode)).stream().map(ZoneDto::of).toList();
+        return zones.findByRestaurantOrderByCodeAsc(restaurant(restaurantCode)).stream()
+                .filter(zone -> features.exit() || zone.getType() != ZoneType.EXIT).map(ZoneDto::of).toList();
     }
 
     @Transactional(readOnly = true)
@@ -90,7 +106,8 @@ public class RestaurantQueryService {
 
     @Transactional(readOnly = true)
     public List<AlertRuleDto> rules(String restaurantCode) {
-        return rules.findByRestaurantOrderByTypeAsc(restaurant(restaurantCode)).stream().map(AlertRuleDto::of).toList();
+        return rules.findByRestaurantOrderByTypeAsc(restaurant(restaurantCode)).stream()
+                .filter(rule -> features.exit() || rule.getType() != AlertType.EXIT_BLOCKED).map(AlertRuleDto::of).toList();
     }
 
     @Transactional
@@ -120,8 +137,30 @@ public class RestaurantQueryService {
 
     @Transactional(readOnly = true)
     public RestaurantDto restaurantSettings(String restaurantCode) {
+        return RestaurantDto.of(restaurant(restaurantCode));
+    }
+
+    @Transactional(readOnly = true)
+    public PilotReportDto pilotReport(String restaurantCode) {
+        return pilotReports.report(restaurant(restaurantCode), Instant.now());
+    }
+
+    /** Heures de service, pour l'alerte « boîtier hors ligne ». */
+    @Transactional
+    public RestaurantDto updateServiceHours(String restaurantCode, ServiceHoursUpdate update) {
         Restaurant r = restaurant(restaurantCode);
-        return new RestaurantDto(r.getCode(), r.getName(), r.getLatitude(), r.getLongitude());
+        try {
+            r.setServiceHours(update.serviceHours());
+        } catch (IllegalArgumentException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
+        }
+        return RestaurantDto.of(r);
+    }
+
+    /** Passe le restaurant en mode mesure (nouvelle mesure) ou en mode actif. */
+    @Transactional
+    public RestaurantDto updateMode(String restaurantCode, ModeUpdate update) {
+        return modes.change(restaurant(restaurantCode), update.mode(), update.measureDays(), Instant.now());
     }
 
     /** Position du restaurant : les deux coordonnées ou aucune. */
@@ -132,11 +171,14 @@ public class RestaurantQueryService {
         }
         Restaurant r = restaurant(restaurantCode);
         r.setLocation(update.latitude(), update.longitude());
-        return new RestaurantDto(r.getCode(), r.getName(), r.getLatitude(), r.getLongitude());
+        return RestaurantDto.of(r);
     }
 
     @Transactional(readOnly = true)
     public ForecastDto forecast(String restaurantCode, LocalDate date) {
+        if (!features.forecast()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Prévision non incluse dans l'offre");
+        }
         return forecasts.forecast(restaurant(restaurantCode), date);
     }
 

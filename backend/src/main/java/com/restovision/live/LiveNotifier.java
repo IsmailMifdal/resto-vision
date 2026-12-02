@@ -2,6 +2,7 @@ package com.restovision.live;
 
 import com.restovision.api.Dtos.AlertDto;
 import com.restovision.api.Dtos.BoxDto;
+import com.restovision.api.Dtos.RestaurantDto;
 import com.restovision.api.Dtos.ZoneDto;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Component;
@@ -21,6 +22,11 @@ public class LiveNotifier {
 
     public void box(String restaurantCode, BoxDto box) {
         template.convertAndSend("/topic/restaurants/" + restaurantCode + "/boxes", box);
+    }
+
+    /** Le restaurant a changé de mode (mesure ou actif). */
+    public void restaurant(String restaurantCode, RestaurantDto restaurant) {
+        template.convertAndSend("/topic/restaurants/" + restaurantCode + "/restaurant", restaurant);
     }
 
     public void alert(String restaurantCode, AlertDto alert) {

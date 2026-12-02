@@ -1,5 +1,6 @@
 package com.restovision.edge;
 
+import com.restovision.FeatureFlags;
 import com.restovision.waste.PlateReturn;
 import com.restovision.waste.PlateReturnRepository;
 import java.util.List;
@@ -32,10 +33,12 @@ public class EdgeEventService {
     private final LiveNotifier notifier;
     private final BoxService boxes;
     private final PlateReturnRepository plateReturns;
+    private final FeatureFlags features;
 
     public EdgeEventService(RestaurantRepository restaurants, ZoneRepository zones, ZoneEventRepository events,
                             AlertService alertService, LiveNotifier notifier, BoxService boxes,
-                            PlateReturnRepository plateReturns) {
+                            PlateReturnRepository plateReturns, FeatureFlags features) {
+        this.features = features;
         this.restaurants = restaurants;
         this.zones = zones;
         this.events = events;
@@ -60,8 +63,13 @@ public class EdgeEventService {
             return;
         }
         if ("PLATE_RETURN".equals(event.type())) {
-            handlePlateReturn(event);
+            if (features.waste()) {   // restes : hors offre pilote, rien n'est gardé si la fonction est coupée
+                handlePlateReturn(event);
+            }
             return;
+        }
+        if ("EXIT".equals(event.type()) && !features.exit()) {
+            return;   // sortie de secours : pas vendue tant qu'un juriste ne l'a pas validée
         }
         ZoneType type = switch (event.type()) {
             case "TABLE_STATE" -> ZoneType.TABLE;
@@ -140,6 +148,9 @@ public class EdgeEventService {
             return;
         }
         for (EdgeEvent.ZoneLayout layout : event.zones()) {
+            if ("EXIT".equals(layout.type()) && !features.exit()) {
+                continue;   // sortie de secours coupée : pas sur le plan
+            }
             ZoneType type = "TABLE".equals(layout.type()) ? ZoneType.TABLE
                     : "QUEUE".equals(layout.type()) ? ZoneType.QUEUE
                     : "EXIT".equals(layout.type()) ? ZoneType.EXIT : null;

@@ -3,7 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { API_URL } from './config';
 import {
-  Alert, AlertRule, Box, Day, DaySummary, Dish, Forecast, Group, ImportResult, Ingredient, Order, Report, RestaurantSettings, Session, Stats, Stock, WasteDay, Zone,
+  Alert, AlertRule, Box, Day, DaySummary, Dish, FalseAlarmReason, Forecast, Group, ImportResult, Ingredient, Journal, Order, PilotReport, Report, RestaurantSettings, ServiceMode, Session, Stats, Stock, WasteDay, Zone,
 } from './models';
 
 @Injectable({ providedIn: 'root' })
@@ -24,6 +24,14 @@ export class ApiService {
   }
   acknowledge(id: string): Observable<Alert> {
     return this.http.post<Alert>(`${API_URL}/alerts/${id}/ack`, {});
+  }
+  /** Signale une fausse alerte ; le motif est facultatif. */
+  falseAlarm(id: string, reason: FalseAlarmReason | null): Observable<Alert> {
+    return this.http.post<Alert>(`${API_URL}/alerts/${id}/false-alarm`, { reason });
+  }
+  /** Journal des alertes du jour `from` au jour `to` inclus. */
+  journal(from: string, to: string): Observable<Journal> {
+    return this.http.get<Journal>(`${API_URL}/alerts/journal`, { params: { from, to } });
   }
   rules(): Observable<AlertRule[]> {
     return this.http.get<AlertRule[]>(`${API_URL}/alert-rules`);
@@ -76,6 +84,20 @@ export class ApiService {
   }
   restaurant(): Observable<RestaurantSettings> {
     return this.http.get<RestaurantSettings>(`${API_URL}/restaurant`);
+  }
+  pilotReport(): Observable<PilotReport> {
+    return this.http.get<PilotReport>(`${API_URL}/pilot/report`);
+  }
+  /** Le bilan en PDF d'une page. */
+  pilotReportPdf(): Observable<Blob> {
+    return this.http.get(`${API_URL}/pilot/report.pdf`, { responseType: 'blob' });
+  }
+  /** MESURE commence une nouvelle mesure de `measureDays` jours ; ACTIF envoie de nouveau les alertes. */
+  updateMode(mode: ServiceMode, measureDays: number | null): Observable<RestaurantSettings> {
+    return this.http.put<RestaurantSettings>(`${API_URL}/restaurant/mode`, { mode, measureDays });
+  }
+  updateServiceHours(serviceHours: string): Observable<RestaurantSettings> {
+    return this.http.put<RestaurantSettings>(`${API_URL}/restaurant/service-hours`, { serviceHours });
   }
   updateLocation(latitude: number | null, longitude: number | null): Observable<RestaurantSettings> {
     return this.http.put<RestaurantSettings>(`${API_URL}/restaurant/location`, { latitude, longitude });

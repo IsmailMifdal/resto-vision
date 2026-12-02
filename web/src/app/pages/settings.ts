@@ -1,8 +1,9 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ApiService } from '../core/api.service';
+import { FeaturesService } from '../core/features';
 import { LiveService } from '../core/live.service';
-import { AlertRule, AlertType, Box, RestaurantSettings, formatDuration } from '../core/models';
+import { AlertRule, AlertType, Box, RestaurantSettings, ServiceMode, formatDuration } from '../core/models';
 import { SessionService } from '../core/session.service';
 
 const RULES: Record<AlertType, { title: string; unit: string; sentence: (threshold: string) => string }> = {
@@ -43,6 +44,37 @@ const RULES: Record<AlertType, { title: string; unit: string; sentence: (thresho
 
     <div class="section">
       <div class="about">
+        <h2>Mode du pilote</h2>
+        <p class="muted">Au début d’un pilote, RestoVision mesure l’attente pendant quelques jours sans prévenir l’équipe. C’est la période « avant » du bilan. Ensuite, les alertes sont activées.</p>
+      </div>
+      <div class="card panel">
+        @if (live.restaurant(); as r) {
+          @if (r.mode === 'MESURE') {
+            <p><strong>Mesure en cours, alertes désactivées.</strong></p>
+            <p class="muted small">Depuis le {{ day(r.modeSince) }}. Passage automatique en mode actif le {{ day(r.measureEndsAt) }}.</p>
+            @if (canEdit) { <button type="button" (click)="setMode('ACTIF')">Activer les alertes maintenant</button> }
+          } @else {
+            <p><strong>Mode actif : l’équipe reçoit les alertes.</strong></p>
+            @if (r.measureStartedAt && r.measureEndedAt) {
+              <p class="muted small">Dernière mesure : du {{ day(r.measureStartedAt) }} au {{ day(r.measureEndedAt) }}.</p>
+            }
+            @if (canEdit) {
+              <div class="threshold">
+                <button type="button" (click)="setMode('MESURE')">Commencer une mesure de</button>
+                <input class="num" type="number" min="1" max="60" [value]="measureDays()" (change)="days($event)" aria-label="Durée de la mesure en jours">
+                <span class="muted">jours</span>
+              </div>
+              <p class="muted small">Pendant la mesure, aucune alerte n’est envoyée à l’équipe.</p>
+            }
+          }
+        } @else {
+          <p class="muted">Chargement…</p>
+        }
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="about">
         <h2>Alertes</h2>
         <p class="muted">À partir de quand une table ou la file demande l’attention de l’équipe. Chaque réglage est enregistré dès qu’il change.</p>
         @if (!canEdit) { <p class="muted">Seul le gérant peut modifier ces réglages.</p> }
@@ -68,6 +100,7 @@ const RULES: Record<AlertType, { title: string; unit: string; sentence: (thresho
       </div>
     </div>
 
+    @if (features().forecast) {
     <div class="section">
       <div class="about">
         <h2>Position du restaurant</h2>
@@ -82,13 +115,21 @@ const RULES: Record<AlertType, { title: string; unit: string; sentence: (thresho
         @if (canEdit) { <button type="submit">Enregistrer la position</button> }
       </form>
     </div>
+    }
 
     <div class="section">
       <div class="about">
         <h2>Boîtiers</h2>
         <p class="muted">Le boîtier analyse la vidéo dans le restaurant et envoie un signal toutes les 30 secondes. Sans signal pendant 1 min 30, il est signalé hors ligne.</p>
+        <p class="muted">S’il reste hors ligne plus de 5 minutes pendant les heures de service, RestoVision est prévenu et vous appelle.</p>
       </div>
       <div class="card panel">
+        <form class="hours" (submit)="saveHours($event)">
+          <label>Heures de service
+            <input name="hours" [value]="live.restaurant()?.serviceHours ?? ''" [disabled]="!canEdit" placeholder="11:30-14:30, 19:00-22:30">
+          </label>
+          @if (canEdit) { <button type="submit">Enregistrer</button> }
+        </form>
         @for (box of live.boxes() ?? []; track box.boxId) {
           <div class="box">
             <span class="dot" [attr.data-state]="box.online ? 'EMPTY' : 'ALERT'"></span>
@@ -134,7 +175,9 @@ const RULES: Record<AlertType, { title: string; unit: string; sentence: (thresho
     .switch input:checked::after { transform: translateX(14px); }
     .switch input:disabled { opacity: 0.5; cursor: default; }
     .location .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; }
-    .location label { display: grid; gap: 8px; font-weight: 500; }
+    .location label, .hours label { display: grid; gap: 8px; font-weight: 500; }
+    .hours { display: flex; align-items: end; gap: 10px; width: 100%; padding-bottom: 12px; }
+    .hours label { flex: 1; }
     .location button { margin-top: 8px; }
     .box { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; min-height: 56px; border-top: 1px solid var(--rule); }
     .box:first-child { border-top: 0; }
@@ -155,6 +198,8 @@ export class SettingsPage implements OnInit {
   readonly info = RULES;
 
   readonly live = inject(LiveService);
+  /** La position ne sert qu'à la météo de la prévision, hors offre pilote. */
+  readonly features = inject(FeaturesService).current;
   readonly rules = signal<AlertRule[]>([]);
   readonly place = signal<RestaurantSettings | null>(null);
   readonly error = signal<string | null>(null);
@@ -166,6 +211,44 @@ export class SettingsPage implements OnInit {
     this.api.rules().subscribe({
       next: (rules) => this.rules.set(rules),
       error: () => this.error.set('Règles indisponibles. Vérifiez que le backend tourne.'),
+    });
+  }
+
+  /** Durée de la prochaine mesure, en jours. */
+  readonly measureDays = signal(7);
+
+  days(event: Event): void {
+    const value = Math.floor(Number((event.target as HTMLInputElement).value));
+    if (value >= 1 && value <= 60) this.measureDays.set(value);
+  }
+
+  setMode(mode: ServiceMode): void {
+    this.api.updateMode(mode, mode === 'MESURE' ? this.measureDays() : null).subscribe({
+      next: (restaurant) => {
+        this.live.restaurant.set(restaurant);
+        this.error.set(null);
+      },
+      error: () => this.error.set('Le mode n’a pas pu être changé.'),
+    });
+  }
+
+  /** « mardi 12 janvier à 10:00 ». */
+  day(iso: string | null): string {
+    if (!iso) return '—';
+    const date = new Date(iso);
+    return date.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })
+      + ' à ' + date.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  saveHours(event: Event): void {
+    event.preventDefault();
+    const hours = String(new FormData(event.target as HTMLFormElement).get('hours') ?? '').trim();
+    this.api.updateServiceHours(hours).subscribe({
+      next: (restaurant) => {
+        this.live.restaurant.set(restaurant);
+        this.error.set(null);
+      },
+      error: (e) => this.error.set(e.error?.message || 'Heures de service non valides : écrivez par exemple 11:30-14:30, 19:00-22:30.'),
     });
   }
 

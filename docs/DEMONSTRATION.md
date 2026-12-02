@@ -24,10 +24,10 @@ démonstration se déclenchent au bout de 20 à 30 secondes. C'est voulu, pour v
 | --- | --- | --- | --- |
 | 0 à 1 | Connexion | La page d'accueil | « Vos caméras existent déjà. On y branche un boîtier, et voici ce que voit votre équipe. » |
 | 1 à 4 | Salle | Le plan : chaque table à sa place, sa couleur, sa durée | « Vert, la table est libre. Ambre, des clients attendent. Bleu, il faut débarrasser. Rouge, ça dure trop. » |
-| 4 à 5 | Salle | Attendre une alerte, cliquer « Je m'en occupe » | « Le serveur le plus proche prend l'alerte. Les autres voient que c'est pris en charge. » |
-| 5 à 8 | Service | Choisir samedi : la frise, l'attente la plus longue cerclée | « Samedi midi, la table 4 a attendu 17 minutes. Vous voyez où et quand le service a coincé. » |
-| 8 à 9 | Réglages | Changer un seuil | « C'est vous qui décidez à partir de quand l'équipe est prévenue. » |
-| 9 à 10 | À venir | La liste | « Avec les mêmes caméras : le stock, la prévision d'affluence, le rapport du soir. » |
+| 4 à 5 | Salle | Attendre une alerte, cliquer « Je m'en occupe », puis sur une autre « Fausse alerte » | « Le serveur le plus proche prend l'alerte. Si elle est fausse, il le dit en un geste : on corrige le réglage. » |
+| 5 à 7 | Service | Choisir samedi : la frise, l'attente la plus longue cerclée | « Samedi midi, la table 4 a attendu 17 minutes. Vous voyez où et quand le service a coincé. » |
+| 7 à 8 | Journal | Le taux de fausses alertes | « On publie ce taux. Au-dessus de 10 %, c'est à nous de régler, pas à votre équipe de subir. » |
+| 8 à 10 | Réglages, puis Bilan | « Mode du pilote », puis l'écran Bilan | « Zéro table oubliée : 7 jours de mesure sans alerte, puis les alertes. Au jour 60, ce bilan avant/après, sur une page. Si l'attente ne baisse pas, vous ne payez rien. » |
 
 Montrer l'écran Salle sur une tablette ou un téléphone si possible : c'est là que l'équipe le verra.
 
@@ -47,7 +47,9 @@ Montrer l'écran Salle sur une tablette ou un téléphone si possible : c'est l�
 
 - Les chiffres de l'écran Service sont fictifs. Ils montrent ce que l'écran affichera, pas un résultat mesuré.
 - La détection n'a pas été réglée sur une vraie salle. Les fausses alertes se corrigent pendant le pilote.
-- Le stock, la prévision et le rapport ne sont pas encore développés.
+- Le bilan du compte démo est vide tant qu'aucune mesure n'a été faite : décrire le bilan, ou montrer le PDF d'un pilote.
+- La garantie (« vous ne payez rien si l'attente ne baisse pas ») n'est à dire que si elle a été validée (voir `founder/offer.md`).
+- Le stock, les restes, la prévision et la sortie de secours ne font pas partie de l'offre pilote : ils sont masqués de la démo.
 
 ## Après la démonstration
 
