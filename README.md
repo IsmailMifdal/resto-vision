@@ -1,7 +1,10 @@
 # RestoVision
 
-Service d'IA branché sur les caméras d'un restaurant ou d'un snack : il suit l'état des tables et la file
-d'attente, et prévient l'équipe quand des clients attendent trop longtemps.
+## Zéro table oubliée
+
+**Aucune table n'attend plus de quelques minutes sans être servie.** RestoVision se branche sur les caméras
+existantes du restaurant. Il suit chaque table et la file d'attente, et prévient l'équipe dès qu'une table
+attend trop longtemps ou reste à débarrasser. Tout est par table, jamais par salarié.
 
 > **🔗 Démo en ligne : [resto-vision.vercel.app](https://resto-vision.vercel.app)**
 > Compte de démonstration : `demo@restovision.local` / `demo1234` (le plan de salle est animé par le simulateur).
@@ -9,22 +12,44 @@ d'attente, et prévient l'équipe quand des clients attendent trop longtemps.
 > Réalisé par [Ismail Mifdal](https://ismail-mifdal.vercel.app).
 
 **Principe : la vidéo est analysée sur place. Seuls des événements (texte) partent vers le cloud.**
+Le détail, champ par champ, est dans [docs/CONFORMITE.md](docs/CONFORMITE.md).
 
 ```
-caméras IP -> edge (Python, YOLO) --MQTT--> backend (Spring Boot) --WebSocket--> web (Angular)
+caméras IP -> edge (Python, RF-DETR) --MQTT--> backend (Spring Boot) --WebSocket--> web (Angular)
 ```
+
+## L'offre pilote
+
+Un pilote gratuit de 60 jours, sur 1 ou 2 sites, se déroule en trois temps :
+
+1. **Mesure, 7 jours.** Les tables sont suivies, mais aucune alerte n'est envoyée à l'équipe. On mesure l'attente « avant ».
+2. **Alertes actives.** L'équipe est prévenue. Elle peut signaler une fausse alerte depuis la salle, et le journal du site garde tout.
+3. **Bilan avant/après.** Il compare l'attente moyenne et médiane, les tables tournées par service et le taux de fausses alertes. Il se consulte à l'écran et se remet en PDF d'une page au jour 60.
+
+Ce qui est inclus : le plan de salle en direct, les tables, la file, les alertes, les réglages, le dessin des
+zones et la comparaison de plusieurs sites (offre Réseau). Si un boîtier reste hors ligne pendant le service,
+l'éditeur est prévenu.
+
+**Non incluses dans l'offre pilote** : ces fonctions sont codées mais coupées par défaut, en démo comme chez
+les pilotes. Elles se rallument par un réglage, sans rien supprimer.
+
+| Fonction | Réglage du backend | Réglage du boîtier (`edge.json`) |
+| --- | --- | --- |
+| Sortie de secours encombrée (à faire valider par un juriste avant toute vente) | `FEATURE_EXIT=true` | `"features": {"exit": true}` |
+| Restes dans les assiettes (anti-gaspillage) | `FEATURE_WASTE=true` | `"features": {"plateWaste": true}` |
+| Stock et commande fournisseur | `FEATURE_STOCK=true` | |
+| Prévision d'affluence | `FEATURE_FORECAST=true` | |
+| Hygiène (pas encore codée) | `FEATURE_HYGIENE=true` | `"features": {"hygiene": true}` |
+| Page « À venir » | `FEATURE_ROADMAP=true` | |
 
 ## Contenu
 
-| Dossier | Rôle | État |
-| --- | --- | --- |
-| `edge/` | Détection, zones, état des tables, file d'attente, aperçu annoté, simulateur | V1 codée, 17 tests |
-| `backend/` | API, ingestion MQTT, règles d'alerte, historique du service, JWT | V1 codée, 18 tests |
-| `web/` | Plan de salle en direct, frise du service pour le gérant, réglages, dessin des zones | V1 codée |
-| `infra/` + `docker-compose.yml` | PostgreSQL (TimescaleDB), Mosquitto, backend | prêt |
-
-Fonctionnalités réservées, pas encore codées : stock (caisse), anti-gaspillage, prédiction, rapport IA,
-alertes vocales, hygiène, multi-sites. Chaque module a déjà son fichier (voir la page « À venir » du web).
+| Dossier | Rôle |
+| --- | --- |
+| `edge/` | Détection (RF-DETR et ByteTrack), zones, état des tables, file d'attente, aperçu annoté, simulateur, mise à jour signée |
+| `backend/` | API, ingestion MQTT, alertes et mode mesure, journal, bilan du pilote, historique, JWT |
+| `web/` | Plan de salle en direct, journal, bilan, frise du service pour le gérant, réglages, dessin des zones |
+| `infra/` + `docker-compose.yml` | PostgreSQL (TimescaleDB), Mosquitto, backend, Mailpit |
 
 ## Lancer la démo sans caméra
 
@@ -61,7 +86,7 @@ Sans Docker, le backend tourne aussi sur une base en mémoire :
 `cd backend && mvn spring-boot:run -Dspring-boot.run.profiles=local` (il faut alors un broker MQTT local,
 ou `MQTT_ENABLED=false`).
 
-## Sortie de secours encombrée
+## Sortie de secours encombrée (non incluse dans l'offre pilote)
 
 Une zone de type `EXIT` (dessinée avec « + Sortie de secours » dans la page Zones) est surveillée : si un objet
 (chaise, valise, sac, banc, plante, vélo, table — `labels.obstacle` dans `edge.json`) y est vu au moins 80 % du
@@ -100,7 +125,7 @@ d'images analysées par seconde, sa version et les messages en attente si le ré
 l'application l'affiche en rouge et l'écran Salle prévient que l'état des tables n'est plus à jour. Le détail est
 dans Réglages. Le nom d'un boîtier se règle avec `boxId` dans `edge.json` (par défaut, le nom de la machine).
 
-## Retours en cuisine (anti-gaspillage)
+## Retours en cuisine, anti-gaspillage (non inclus dans l'offre pilote)
 
 Pendant le repas, le boîtier note le plus grand nombre d'aliments vus sur la table ; quand les clients partent,
 il compte ceux qui restent et envoie un événement `PLATE_RETURN`. L'écran « Service » affiche la part des repas
@@ -148,7 +173,7 @@ backend ; le rédacteur ne fait que les mettre en phrases.
 - Le rapport d'une journée terminée est rédigé une fois puis gardé en base. Le gérant peut le faire rédiger
   à nouveau. La journée en cours est toujours rédigée sans IA.
 
-## Stock
+## Stock (non inclus dans l'offre pilote)
 
 L'écran « Stock » suit les ingrédients à partir des ventes de la caisse. La caméra ne compte pas les plats :
 ce serait peu fiable.
@@ -181,7 +206,7 @@ l'affluence des caméras, et il faut de vraies données pour relier les deux.
 - **Bon de commande** : « Préparer l'e-mail » ouvre la messagerie du gérant avec la commande rédigée.
   Rien ne part sans lui.
 
-## Prévision d'affluence
+## Prévision d'affluence (non incluse dans l'offre pilote)
 
 L'écran « Service » affiche l'affluence attendue le lendemain, heure par heure. C'est la moyenne des 28 derniers
 jours, où le même jour de la semaine compte trois fois plus. L'écran indique sur combien de jours elle repose.

@@ -189,7 +189,7 @@ def test_layout_event_describes_every_zone_without_any_image():
     config = load_config("config/edge.example.json")
     message = layout_event(config, 0.0).to_json()
     assert message["type"] == "LAYOUT" and message["restaurantId"] == "demo"
-    assert [z["id"] for z in message["zones"]] == [z.id for z in config.zones]
+    assert [z["id"] for z in message["zones"]] == [z.id for z in config.zones if z.type != "EXIT"]   # sortie coupée par défaut
     assert message["zones"][0] == {"id": "Q1", "type": "QUEUE", "polygon": [[60, 90], [250, 90], [250, 630], [60, 630]]}
     assert set(message) == {"type", "restaurantId", "zoneId", "timestamp", "zones"}
 
@@ -279,8 +279,15 @@ def test_no_plate_return_when_no_food_was_ever_seen():
     assert events == []
 
 
+def with_all_features(config):
+    """La configuration d'exemple avec les fonctions hors offre pilote activées."""
+    import dataclasses
+
+    return dataclasses.replace(config, exit_enabled=True, plate_waste_enabled=True)
+
+
 def test_simulator_sends_plate_returns_with_leftovers():
-    config = load_config("config/edge.example.json")
+    config = with_all_features(load_config("config/edge.example.json"))
     pipeline = Pipeline(config)
     returns = [e for detections, elapsed in scenario(config, cycles=3)
                for e in pipeline.process(detections, 1000.0 + elapsed) if e.type == "PLATE_RETURN"]
@@ -316,8 +323,31 @@ def test_an_object_carried_past_the_exit_does_not_block_it():
 
 
 def test_simulator_blocks_the_exit_now_and_then():
-    config = load_config("config/edge.example.json")
+    config = with_all_features(load_config("config/edge.example.json"))
     pipeline = Pipeline(config)
     exits = [e.data["blocked"] for detections, elapsed in scenario(config, cycles=3)
              for e in pipeline.process(detections, 1000.0 + elapsed) if e.type == "EXIT"]
     assert exits == [True, False]
+
+
+def test_exit_and_plate_waste_are_off_unless_enabled():
+    """Offre pilote « Zéro table oubliée » : ni sortie de secours ni restes, sauf si edge.json les active."""
+    config = load_config("config/edge.example.json")
+    assert not config.exit_enabled and not config.plate_waste_enabled and not config.hygiene_enabled
+    pipeline = Pipeline(config)
+    types = {e.type for detections, elapsed in scenario(config, cycles=3)
+             for e in pipeline.process(detections, 1000.0 + elapsed)}
+    assert "TABLE_STATE" in types and "EXIT" not in types and "PLATE_RETURN" not in types
+    assert all(zone["type"] != "EXIT" for zone in layout_event(config, 0).data["zones"])
+    assert any(zone["type"] == "EXIT" for zone in layout_event(with_all_features(config), 0).data["zones"])
+
+
+def test_features_are_read_from_edge_json(tmp_path):
+    import json
+
+    raw = json.loads(open("config/edge.example.json", encoding="utf-8").read())
+    raw["features"] = {"exit": True, "plateWaste": True}
+    path = tmp_path / "edge.json"
+    path.write_text(json.dumps(raw), encoding="utf-8")
+    config = load_config(path)
+    assert config.exit_enabled and config.plate_waste_enabled and not config.hygiene_enabled

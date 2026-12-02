@@ -4,6 +4,7 @@ import com.restovision.api.Dtos.GroupDto;
 import com.restovision.multisite.GroupComparisonService;
 import com.restovision.report.ReportMailer;
 import java.util.Map;
+import com.restovision.FeatureFlags;
 import com.restovision.alert.AlertJournalService;
 import com.restovision.api.Dtos.PilotReportDto;
 import com.restovision.pilot.PilotReportPdf;
@@ -63,12 +64,15 @@ public class ApiController {
     private final ReportMailer mailer;
     private final GroupComparisonService group;
     private final AlertJournalService journal;
+    private final FeatureFlags features;
     private final ZoneId journalZone;
 
     public ApiController(AuthService auth, RestaurantQueryService queries, BoxService boxes, WasteService waste,
                          ReportMailer mailer, GroupComparisonService group, AlertJournalService journal,
+                         FeatureFlags features,
                          @Value("${restovision.timezone:Europe/Paris}") String timezone) {
         this.journal = journal;
+        this.features = features;
         this.journalZone = ZoneId.of(timezone);
         this.mailer = mailer;
         this.group = group;
@@ -85,6 +89,12 @@ public class ApiController {
     @PostMapping("/auth/login")
     public LoginResponse login(@Valid @RequestBody LoginRequest request) {
         return auth.login(request.email(), request.password());
+    }
+
+    /** Les fonctions activées, pour masquer les écrans hors offre pilote. */
+    @GetMapping("/features")
+    public Map<String, Boolean> features() {
+        return features.asMap();
     }
 
     @GetMapping("/zones")
@@ -209,6 +219,10 @@ public class ApiController {
     @GetMapping("/waste")
     public WasteDayDto waste(@AuthenticationPrincipal Jwt jwt,
                              @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        if (!features.waste()) {
+            throw new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.NOT_FOUND,
+                    "Restes non inclus dans l'offre");
+        }
         return waste.day(restaurantOf(jwt), date);
     }
 

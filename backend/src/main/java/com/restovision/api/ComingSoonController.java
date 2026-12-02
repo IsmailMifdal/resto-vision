@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 /** Routes réservées pour la V2 et la V3. Elles répondent 501 tant que le module n'est pas codé. */
 @RestController
+@org.springframework.boot.autoconfigure.condition.ConditionalOnProperty(name = "restovision.features.roadmap", havingValue = "true")
 @RequestMapping("/api")
 public class ComingSoonController {
 
