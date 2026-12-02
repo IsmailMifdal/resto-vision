@@ -34,6 +34,13 @@ services:
       SPRING_MAIL_PORT: 1025
       OPS_EMAIL: ${OPS_EMAIL:-fondateur@restovision.local}   # alerte « boîtier hors ligne » (arrive dans Mailpit)
       OPS_WEBHOOK_URL: ${OPS_WEBHOOK_URL:-}                  # facultatif : webhook Slack ou SMS
+      # Fonctions hors offre pilote, coupées par défaut (README, « L'offre pilote ») :
+      FEATURE_EXIT: ${FEATURE_EXIT:-false}
+      FEATURE_ROADMAP: ${FEATURE_ROADMAP:-false}
+      FEATURE_STOCK: ${FEATURE_STOCK:-false}
+      FEATURE_WASTE: ${FEATURE_WASTE:-false}
+      FEATURE_FORECAST: ${FEATURE_FORECAST:-false}
+      FEATURE_HYGIENE: ${FEATURE_HYGIENE:-false}
     ports: ["8080:8080"]
   # Boîte mail de test : capture les e-mails sans les envoyer. Lecture sur http://localhost:8025
   mailpit:

@@ -10,13 +10,18 @@ from .config import EdgeConfig
 from .models import Detection, Event
 
 
+def active_zones(config: EdgeConfig):
+    """Les zones analysées : une sortie de secours ne l'est que si la fonction est activée."""
+    return [zone for zone in config.zones if zone.type != "EXIT" or config.exit_enabled]
+
+
 def build_analyzers(config: EdgeConfig) -> list[Analyzer]:
     analyzers: list[Analyzer] = []
-    for zone in config.zones:
+    for zone in active_zones(config):
         if zone.type == "TABLE":
             table = TableAnalyzer(config.restaurant_id, zone, config.groups, config.stable_seconds)
             analyzers.append(table)
-            if config.groups.get("food"):
+            if config.plate_waste_enabled and config.groups.get("food"):
                 analyzers.append(PlateWasteAnalyzer(table, config.groups["food"]))  # après sa table
         elif zone.type == "QUEUE":
             analyzers.append(QueueAnalyzer(config.restaurant_id, zone, config.groups,
@@ -26,7 +31,7 @@ def build_analyzers(config: EdgeConfig) -> list[Analyzer]:
                                           max(10.0, config.stable_seconds * 2)))
         else:
             raise ValueError(f"Type de zone inconnu : {zone.type}")
-    # V3 : ajouter ici HygieneAnalyzer.
+    # V3 : ajouter ici HygieneAnalyzer, seulement si config.hygiene_enabled.
     return analyzers
 
 
@@ -49,5 +54,5 @@ def layout_event(config: EdgeConfig, now: float) -> Event:
         zone_id="",
         timestamp=now,
         data={"zones": [{"id": zone.id, "type": zone.type, "polygon": [list(point) for point in zone.polygon]}
-                        for zone in config.zones]},
+                        for zone in active_zones(config)]},
     )

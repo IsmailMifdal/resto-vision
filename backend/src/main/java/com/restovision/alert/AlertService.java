@@ -1,5 +1,6 @@
 package com.restovision.alert;
 
+import com.restovision.FeatureFlags;
 import com.restovision.api.Dtos.AlertDto;
 import com.restovision.domain.Alert;
 import com.restovision.domain.AlertRule;
@@ -25,8 +26,11 @@ public class AlertService {
     private final AlertRepository alerts;
     private final ZoneRepository zones;
     private final LiveNotifier notifier;
+    private final FeatureFlags features;
 
-    public AlertService(AlertRuleRepository rules, AlertRepository alerts, ZoneRepository zones, LiveNotifier notifier) {
+    public AlertService(AlertRuleRepository rules, AlertRepository alerts, ZoneRepository zones, LiveNotifier notifier,
+                        FeatureFlags features) {
+        this.features = features;
         this.rules = rules;
         this.alerts = alerts;
         this.zones = zones;
@@ -88,6 +92,9 @@ public class AlertService {
     }
 
     private void apply(AlertRule rule, Zone zone, Instant now) {
+        if (rule.getType() == AlertType.EXIT_BLOCKED && !features.exit()) {
+            return;   // sortie de secours : hors offre pilote
+        }
         // Mode mesure d'un pilote : les tables sont suivies, mais aucune alerte n'est créée ni envoyée.
         boolean triggered = !zone.getRestaurant().isMeasuring(now)
                 && isTriggered(rule.getType(), rule.getThreshold(), zone, now);

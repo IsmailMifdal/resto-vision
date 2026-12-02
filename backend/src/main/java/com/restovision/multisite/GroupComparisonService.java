@@ -8,6 +8,7 @@ import com.restovision.domain.Restaurant;
 import com.restovision.edge.BoxService;
 import com.restovision.repo.RestaurantRepository;
 import com.restovision.stats.HistoryService;
+import com.restovision.FeatureFlags;
 import com.restovision.waste.WasteService;
 import java.time.LocalDate;
 import java.time.ZoneId;
@@ -30,10 +31,13 @@ public class GroupComparisonService {
     private final HistoryService history;
     private final WasteService waste;
     private final BoxService boxes;
+    private final FeatureFlags features;
     private final ZoneId timezone;
 
     public GroupComparisonService(RestaurantRepository restaurants, HistoryService history, WasteService waste,
-                                  BoxService boxes, @Value("${restovision.timezone:Europe/Paris}") String timezone) {
+                                  BoxService boxes, FeatureFlags features,
+                                  @Value("${restovision.timezone:Europe/Paris}") String timezone) {
+        this.features = features;
         this.restaurants = restaurants;
         this.history = history;
         this.waste = waste;
@@ -55,7 +59,8 @@ public class GroupComparisonService {
         for (Restaurant site : restaurants.findByGroupCodeOrderByNameAsc(own.getGroupCode())) {
             List<DaySummaryDto> summaries = history.lastDays(site, count + 1).subList(0, count);
             List<BoxDto> siteBoxes = boxes.list(site.getCode());
-            sites.add(site(site, own, summaries, waste.shareBetween(site, last.minusDays(count - 1), last),
+            Integer leftovers = features.waste() ? waste.shareBetween(site, last.minusDays(count - 1), last) : null;
+            sites.add(site(site, own, summaries, leftovers,
                     (int) siteBoxes.stream().filter(BoxDto::online).count(), siteBoxes.size()));
         }
         return new GroupDto(own.getGroupCode(), count, last.minusDays(count - 1), last, sites);

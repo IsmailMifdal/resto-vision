@@ -28,8 +28,8 @@ Les champs propres à chaque type :
 | --- | --- | --- |
 | `TABLE_STATE` | `state`, `previousState`, `persons`, `dishes` | La table change d'état (libre, clients en attente, servie, à débarrasser). On envoie le **nombre** de silhouettes et de pièces de vaisselle dans la zone. |
 | `QUEUE` | `persons`, `estimatedWaitSeconds` | Le **nombre** de personnes dans la file et l'attente estimée |
-| `EXIT` | `blocked`, `obstacles` | La sortie de secours est encombrée ou non, et le nombre d'objets dessus |
-| `PLATE_RETURN` | `servedFood`, `leftFood` | Au départ des clients, le nombre de plats servis et laissés sur la table |
+| `EXIT` | `blocked`, `obstacles` | La sortie de secours est encombrée ou non, et le nombre d'objets dessus. **Seulement si `features.exit` est activé** (coupé par défaut). |
+| `PLATE_RETURN` | `servedFood`, `leftFood` | Au départ des clients, le nombre de plats servis et laissés sur la table. **Seulement si `features.plateWaste` est activé** (coupé par défaut). |
 | `LAYOUT` | `zones` (code, type, contour) | Le contour des zones dessinées sur l'image de la caméra : des coordonnées, pas l'image |
 | `HEARTBEAT` | `boxId`, `source`, `fps`, `version`, `uptimeSeconds`, `buffered`, `updateError` | Le signal de vie du boîtier, toutes les 30 s. `source` vaut « caméra », « vidéo » ou « simulateur », **jamais l'adresse de la caméra** (une URL RTSP contient souvent un mot de passe). |
 
@@ -42,6 +42,7 @@ Les champs propres à chaque type :
 ### Images sur le boîtier lui-même
 - **Aperçu de réglage** (`--preview-port`) : l'image annotée n'est servie que sur `127.0.0.1`, c'est-à-dire sur le boîtier lui-même. Elle sert à l'installation et au réglage des zones (`docs/INSTALLATION.md`).
 - **Enregistrement d'aperçu** (`--preview FICHIER.mp4`) : il écrit une vidéo annotée **sur le disque du boîtier**. Il est réservé au réglage, avec l'accord du client, et le fichier doit être effacé ensuite. **À encadrer dans le contrat.**
+- **Audit des caméras** (`python -m restovision_edge.audit`) : il lit une capture par caméra, ou une image du flux, et produit un rapport texte. Les images ne sont ni enregistrées ni envoyées.
 - **Images d'entraînement** (`edge/restovision_training`) : elles ne sont prises qu'avec l'accord du client, pendant un pilote. Les têtes sont floutées avant l'enregistrement. Les images restent sur le poste de travail et sont effacées après le pilote. **À encadrer dans le contrat.**
 
 ## 3. Ce que le serveur garde, et combien de temps
@@ -102,5 +103,5 @@ Vérifié sur toute la chaîne :
 2. **Les salariés sont comptés.** Le comptage des silhouettes près d'une table ou dans la file inclut les serveurs présents dans la zone. Personne n'est identifié, mais l'information du CSE et des salariés reste nécessaire (article L. 2312-38 du Code du travail).
 3. **Signalement des fausses alertes** (section 5) : faut-il le garder, et pendant combien de temps (90 jours aujourd'hui) ?
 4. **Aperçu enregistré et images d'entraînement** (section 2) : les conditions d'usage à écrire dans le contrat.
-5. **Sortie de secours et hygiène.** La détection de sortie encombrée existe dans le code ; l'analyse « hygiène » est vide. Elles ne doivent pas être activées chez un client avant validation (condition du board).
+5. **Sortie de secours et hygiène.** La détection de sortie encombrée existe dans le code ; l'analyse « hygiène » est vide. Toutes deux sont **coupées par défaut**, sur le boîtier (`features` dans `edge.json`) comme sur le serveur (`FEATURE_EXIT`, `FEATURE_HYGIENE`). Elles ne doivent pas être activées chez un client avant validation (condition du board).
 6. **Durées de conservation** (section 3) et suppression des comptes à la fin du contrat.
