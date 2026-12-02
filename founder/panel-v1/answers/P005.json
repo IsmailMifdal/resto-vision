@@ -1,0 +1,13 @@
+{
+  "id": "P005",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Le prix n'est pas le problème pour 60 sites, mais un fondateur seul sans aucun client, je ne le branche pas sur le réseau caméra de toute la chaîne. Et vu nos caméras, mal placées et de qualité variable selon les sites, je doute que ça détecte quoi que ce soit de fiable en salle.",
+  "objection": "Mes caméras actuelles ne couvrent pas bien les salles, donc les alertes seront fausses et mes managers et serveurs vont le détester en deux services. Et qui assure le support et la maintenance sur 60 boîtiers avec une seule personne derrière ?",
+  "would_change_my_mind": "Un pilote gratuit sur 2-3 de mes sites avec nos caméras telles qu'elles sont, et des retours positifs des managers et serveurs au bout d'un mois, avec des chiffres sur le temps d'attente.",
+  "price_too_cheap": 10,
+  "price_cheap": 25,
+  "price_expensive": 90,
+  "price_too_expensive": 180
+}

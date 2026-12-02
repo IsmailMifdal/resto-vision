@@ -1,0 +1,13 @@
+{
+  "id": "P014",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Pas un seul client, pas un seul chiffre : je ne vais pas brancher un boîtier d'un fondateur seul sur les caméras de mes restos sans savoir ce que ça rapporte en euros. Et si mes managers et mes serveurs reçoivent encore des alertes en plein coup de feu, ils vont le débrancher au bout d'une semaine.",
+  "objection": "Quel gain réel par restaurant ? Combien de couverts en plus ou de clients perdus en moins par mois ? Et qui me dépanne un samedi soir si le boîtier plante, avec un fondateur tout seul ?",
+  "would_change_my_mind": "Un pilote gratuit d'un mois sur un de mes restos, avec un avant/après chiffré en euros et des retours positifs de mon manager et de mes serveurs.",
+  "price_too_cheap": 10,
+  "price_cheap": 20,
+  "price_expensive": 59,
+  "price_too_expensive": 99
+}

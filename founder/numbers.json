@@ -1,0 +1,29 @@
+{
+  "business": "RestoVision (abonnement par restaurant, boîtier inclus)",
+  "unit": "restaurant abonné par mois",
+  "price": 39,
+  "variable": [
+    {"label": "Boîtier Jetson Orin Nano Super + boîtier, alim, SSD (~340 € HT) amorti sur 24 mois", "cost": 14.17},
+    {"label": "Installation sur site (~150 € de déplacement et temps, estimation) amortie sur 24 mois", "cost": 6.25},
+    {"label": "Remplacement de boîtiers en panne (estimation 5 %/an)", "cost": 1.42},
+    {"label": "Part du serveur cloud (estimation)", "cost": 0.50},
+    {"label": "Prélèvement SEPA Stripe", "cost": 0.35}
+  ],
+  "fixed_monthly": [
+    {"label": "Serveur cloud backend + base (estimation)", "cost": 20},
+    {"label": "Domaine, e-mail, outils (estimation)", "cost": 15},
+    {"label": "Assurance RC pro (estimation)", "cost": 40},
+    {"label": "Banque pro + comptabilité (estimation)", "cost": 50},
+    {"label": "Rémunération du fondateur (hypothèse : 0 en année 1)", "cost": 0}
+  ],
+  "startup": [
+    {"label": "5 boîtiers de pilote (5 × 340 €)", "cost": 1700},
+    {"label": "Relecture juridique du dossier conformité RGPD/CSE (estimation)", "cost": 1500},
+    {"label": "Déplacements pour 5 pilotes (estimation 5 × 200 €)", "cost": 1000},
+    {"label": "Création de la société, frais divers (estimation)", "cost": 500}
+  ],
+  "days_per_month": 1,
+  "capacity_per_day": 150,
+  "plan_per_day": 40,
+  "ramp_per_day": [0, 0, 2, 3, 5, 7, 10, 13, 16, 20, 24, 28]
+}

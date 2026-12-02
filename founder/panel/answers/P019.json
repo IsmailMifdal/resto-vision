@@ -1,0 +1,13 @@
+{
+  "id": "P019",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "Un pilote gratuit de 60 jours sur un de mes sites, avec audit caméras et bilan chiffré, c'est exactement le genre de test que je lance sans demander l'avis de personne. Si l'attente baisse, je le verrai dans mon reporting du lundi via le ticket moyen et les tables tournées.",
+  "objection": "Les fausses alertes : si au premier coup de feu les serveurs reçoivent des bips pour rien, ils coupent tout et c'est mort. Et un fondateur seul sans client, je me demande qui répond un samedi soir à 20h quand le boîtier plante.",
+  "would_change_my_mind": "Si au bout de deux semaines le taux de fausses alertes mesuré dépasse environ 10 % ou que l'équipe a déjà coupé les notifs, j'arrête le pilote et je ne passe pas au payant.",
+  "price_too_cheap": 15,
+  "price_cheap": 39,
+  "price_expensive": 99,
+  "price_too_expensive": 180
+}

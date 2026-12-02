@@ -1,0 +1,222 @@
+[
+ {
+  "id": "P001",
+  "name": "Gabriel",
+  "age": 54,
+  "segment": "Directeur des opérations d'un réseau moyen (10 à 60 sites)",
+  "income": 63000,
+  "behaviour": "Prudent sur le juridique et le social",
+  "behaviour_how": "Pense d'abord CNIL, représentants du personnel et image de marque dès qu'on parle de caméras.",
+  "objection": "Encore un écran et un outil de plus pour des managers déjà débordés.",
+  "habit": "tu reçois chaque lundi un reporting chiffres d'affaires et ticket moyen par site"
+ },
+ {
+  "id": "P002",
+  "name": "Mei",
+  "age": 30,
+  "segment": "Direction opérations ou DSI d'une grande chaîne (60+ sites)",
+  "income": 131000,
+  "behaviour": "Prudent sur le juridique et le social",
+  "behaviour_how": "Pense d'abord CNIL, représentants du personnel et image de marque dès qu'on parle de caméras.",
+  "objection": "Mes caméras actuelles sont mal placées ou de mauvaise qualité, ça ne marchera pas chez moi.",
+  "habit": "tu fais le tour de tes restaurants une fois par semaine"
+ },
+ {
+  "id": "P003",
+  "name": "Ivy",
+  "age": 33,
+  "segment": "Franchisé multi-unités (3 à 10 restaurants)",
+  "income": 64000,
+  "behaviour": "Fidèle à ses fournisseurs actuels",
+  "behaviour_how": "Préfère attendre que sa caisse ou son installateur vidéo propose la fonction.",
+  "objection": "Mes caméras actuelles sont mal placées ou de mauvaise qualité, ça ne marchera pas chez moi.",
+  "habit": "tu lis les avis Google de tes restaurants et tu vois revenir « service lent »"
+ },
+ {
+  "id": "P004",
+  "name": "Selin",
+  "age": 57,
+  "segment": "Directeur des opérations d'un réseau moyen (10 à 60 sites)",
+  "income": 70000,
+  "behaviour": "Obsédé par le ROI",
+  "behaviour_how": "N'achète rien sans un gain chiffré en euros par site et un retour sur investissement en moins d'un an.",
+  "objection": "Quel gain réel en euros par restaurant ? Je n'ai vu aucun chiffre.",
+  "habit": "tu lis les avis Google de tes restaurants et tu vois revenir « service lent »"
+ },
+ {
+  "id": "P005",
+  "name": "Julian",
+  "age": 30,
+  "segment": "Direction opérations ou DSI d'une grande chaîne (60+ sites)",
+  "income": 144000,
+  "behaviour": "Terrain, proche des équipes",
+  "behaviour_how": "Juge un outil sur ce qu'en disent les managers et les serveurs en salle.",
+  "objection": "Mes caméras actuelles sont mal placées ou de mauvaise qualité, ça ne marchera pas chez moi.",
+  "habit": "tu reçois chaque lundi un reporting chiffres d'affaires et ticket moyen par site"
+ },
+ {
+  "id": "P006",
+  "name": "Aria",
+  "age": 46,
+  "segment": "Franchisé multi-unités (3 à 10 restaurants)",
+  "income": 61000,
+  "behaviour": "Fidèle à ses fournisseurs actuels",
+  "behaviour_how": "Préfère attendre que sa caisse ou son installateur vidéo propose la fonction.",
+  "objection": "Quel gain réel en euros par restaurant ? Je n'ai vu aucun chiffre.",
+  "habit": "tu reçois chaque lundi un reporting chiffres d'affaires et ticket moyen par site"
+ },
+ {
+  "id": "P007",
+  "name": "Callum",
+  "age": 50,
+  "segment": "Franchisé multi-unités (3 à 10 restaurants)",
+  "income": 66000,
+  "behaviour": "Achats centralisés et lents",
+  "behaviour_how": "Tout passe par un appel d'offres ou un comité, cycle de plusieurs mois.",
+  "objection": "Quel gain réel en euros par restaurant ? Je n'ai vu aucun chiffre.",
+  "habit": "tu fais le tour de tes restaurants une fois par semaine"
+ },
+ {
+  "id": "P008",
+  "name": "Nia",
+  "age": 34,
+  "segment": "Franchisé multi-unités (3 à 10 restaurants)",
+  "income": 60000,
+  "behaviour": "Méfiant envers les petites startups",
+  "behaviour_how": "Demande des références clients, la solidité de l'entreprise et qui assure le support.",
+  "objection": "Filmer et analyser le personnel : CNIL, CSE, ça va me créer des problèmes.",
+  "habit": "tu as déjà installé des caméras pour la sécurité et l'assurance"
+ },
+ {
+  "id": "P009",
+  "name": "Zara",
+  "age": 36,
+  "segment": "Directeur des opérations d'un réseau moyen (10 à 60 sites)",
+  "income": 91000,
+  "behaviour": "Méfiant envers les petites startups",
+  "behaviour_how": "Demande des références clients, la solidité de l'entreprise et qui assure le support.",
+  "objection": "Fondateur seul, aucune référence client : qui assure le support si ça plante en plein service ?",
+  "habit": "tu reçois chaque lundi un reporting chiffres d'affaires et ticket moyen par site"
+ },
+ {
+  "id": "P010",
+  "name": "Leah",
+  "age": 50,
+  "segment": "Franchisé multi-unités (3 à 10 restaurants)",
+  "income": 56000,
+  "behaviour": "Achats centralisés et lents",
+  "behaviour_how": "Tout passe par un appel d'offres ou un comité, cycle de plusieurs mois.",
+  "objection": "Mes caméras actuelles sont mal placées ou de mauvaise qualité, ça ne marchera pas chez moi.",
+  "habit": "ton budget investissement de l'année est déjà en grande partie engagé"
+ },
+ {
+  "id": "P011",
+  "name": "Lena",
+  "age": 45,
+  "segment": "Directeur des opérations d'un réseau moyen (10 à 60 sites)",
+  "income": 100000,
+  "behaviour": "Fidèle à ses fournisseurs actuels",
+  "behaviour_how": "Préfère attendre que sa caisse ou son installateur vidéo propose la fonction.",
+  "objection": "Quel gain réel en euros par restaurant ? Je n'ai vu aucun chiffre.",
+  "habit": "tu as déjà installé des caméras pour la sécurité et l'assurance"
+ },
+ {
+  "id": "P012",
+  "name": "Theo",
+  "age": 47,
+  "segment": "Direction opérations ou DSI d'une grande chaîne (60+ sites)",
+  "income": 84000,
+  "behaviour": "Testeur de nouveautés",
+  "behaviour_how": "Aime lancer des pilotes sur un ou deux sites pour voir.",
+  "objection": "Encore un écran et un outil de plus pour des managers déjà débordés.",
+  "habit": "ton budget investissement de l'année est déjà en grande partie engagé"
+ },
+ {
+  "id": "P013",
+  "name": "Chloe",
+  "age": 56,
+  "segment": "Directeur des opérations d'un réseau moyen (10 à 60 sites)",
+  "income": 98000,
+  "behaviour": "Obsédé par le ROI",
+  "behaviour_how": "N'achète rien sans un gain chiffré en euros par site et un retour sur investissement en moins d'un an.",
+  "objection": "Les équipes vont couper les alertes au premier rush s'il y a des fausses alertes.",
+  "habit": "tu as déjà installé des caméras pour la sécurité et l'assurance"
+ },
+ {
+  "id": "P014",
+  "name": "Rhys",
+  "age": 42,
+  "segment": "Franchisé multi-unités (3 à 10 restaurants)",
+  "income": 99000,
+  "behaviour": "Terrain, proche des équipes",
+  "behaviour_how": "Juge un outil sur ce qu'en disent les managers et les serveurs en salle.",
+  "objection": "Quel gain réel en euros par restaurant ? Je n'ai vu aucun chiffre.",
+  "habit": "tu as déjà installé des caméras pour la sécurité et l'assurance"
+ },
+ {
+  "id": "P015",
+  "name": "Finn",
+  "age": 32,
+  "segment": "Directeur des opérations d'un réseau moyen (10 à 60 sites)",
+  "income": 73000,
+  "behaviour": "Obsédé par le ROI",
+  "behaviour_how": "N'achète rien sans un gain chiffré en euros par site et un retour sur investissement en moins d'un an.",
+  "objection": "Les équipes vont couper les alertes au premier rush s'il y a des fausses alertes.",
+  "habit": "tu lis les avis Google de tes restaurants et tu vois revenir « service lent »"
+ },
+ {
+  "id": "P016",
+  "name": "Rohan",
+  "age": 54,
+  "segment": "Franchisé multi-unités (3 à 10 restaurants)",
+  "income": 91000,
+  "behaviour": "Testeur de nouveautés",
+  "behaviour_how": "Aime lancer des pilotes sur un ou deux sites pour voir.",
+  "objection": "Fondateur seul, aucune référence client : qui assure le support si ça plante en plein service ?",
+  "habit": "tu fais le tour de tes restaurants une fois par semaine"
+ },
+ {
+  "id": "P017",
+  "name": "Andre",
+  "age": 43,
+  "segment": "Direction opérations ou DSI d'une grande chaîne (60+ sites)",
+  "income": 86000,
+  "behaviour": "Prudent sur le juridique et le social",
+  "behaviour_how": "Pense d'abord CNIL, représentants du personnel et image de marque dès qu'on parle de caméras.",
+  "objection": "Ma caisse ou mon prestataire vidéo fera bientôt la même chose.",
+  "habit": "tu fais le tour de tes restaurants une fois par semaine"
+ },
+ {
+  "id": "P018",
+  "name": "Talia",
+  "age": 43,
+  "segment": "Franchisé multi-unités (3 à 10 restaurants)",
+  "income": 50000,
+  "behaviour": "Obsédé par le ROI",
+  "behaviour_how": "N'achète rien sans un gain chiffré en euros par site et un retour sur investissement en moins d'un an.",
+  "objection": "Les équipes vont couper les alertes au premier rush s'il y a des fausses alertes.",
+  "habit": "tu as déjà installé des caméras pour la sécurité et l'assurance"
+ },
+ {
+  "id": "P019",
+  "name": "Rafael",
+  "age": 40,
+  "segment": "Franchisé multi-unités (3 à 10 restaurants)",
+  "income": 51000,
+  "behaviour": "Testeur de nouveautés",
+  "behaviour_how": "Aime lancer des pilotes sur un ou deux sites pour voir.",
+  "objection": "Les équipes vont couper les alertes au premier rush s'il y a des fausses alertes.",
+  "habit": "tu reçois chaque lundi un reporting chiffres d'affaires et ticket moyen par site"
+ },
+ {
+  "id": "P020",
+  "name": "Jasper",
+  "age": 51,
+  "segment": "Directeur des opérations d'un réseau moyen (10 à 60 sites)",
+  "income": 61000,
+  "behaviour": "Obsédé par le ROI",
+  "behaviour_how": "N'achète rien sans un gain chiffré en euros par site et un retour sur investissement en moins d'un an.",
+  "objection": "Fondateur seul, aucune référence client : qui assure le support si ça plante en plein service ?",
+  "habit": "tu as déjà installé des caméras pour la sécurité et l'assurance"
+ }
+]

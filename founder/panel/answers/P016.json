@@ -1,0 +1,13 @@
+{
+  "id": "P016",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "Un pilote gratuit sur un seul resto, avec audit caméras avant et rien à payer si l'attente ne baisse pas : je risque juste un peu de temps, et les tables oubliées le samedi soir, je les vois à chaque tournée. Je le teste sur mon site le plus chargé, pas sur tout le réseau.",
+  "objection": "Fondateur seul, zéro client : si le boîtier plante ou spamme les serveurs de fausses alertes en plein rush, j'appelle qui ? Et je ne passerai jamais au-delà de deux sites tant que je n'aurai pas vu le support tenir un vrai service.",
+  "would_change_my_mind": "Si l'audit révèle que mes caméras ne conviennent pas ou si le taux de fausses alertes dépasse ce que mes équipes tolèrent la première semaine, j'arrête net.",
+  "price_too_cheap": 15,
+  "price_cheap": 39,
+  "price_expensive": 99,
+  "price_too_expensive": 180
+}

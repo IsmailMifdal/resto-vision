@@ -1,0 +1,13 @@
+{
+  "id": "P020",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Le prix est raisonnable, mais un fondateur seul sans aucun client ni chiffre de gain par site, je ne le déploie pas sur mon réseau. Sans ROI prouvé en euros par restaurant, ça ne passe pas en comité.",
+  "objection": "Qui répond si le boîtier plante un samedi soir en plein service sur 30 sites ? Pas de référence, pas de SLA, pas de garantie que la boîte existe encore dans 18 mois.",
+  "would_change_my_mind": "Un pilote gratuit de 2-3 mois sur 2 sites avec un gain mesuré en euros par site (couverts en plus, temps d'attente réduit) et un engagement de support écrit.",
+  "price_too_cheap": 10,
+  "price_cheap": 25,
+  "price_expensive": 69,
+  "price_too_expensive": 120
+}

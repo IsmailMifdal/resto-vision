@@ -1,0 +1,13 @@
+{
+  "id": "P013",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "39 € par mois par site, c'est pas le sujet : on me montre ce que le boîtier détecte, pas combien je gagne en euros par site. Fondateur seul, zéro client, aucun chiffre de terrain : je ne déploie pas ça sur mon réseau.",
+  "objection": "Les fausses alertes : au premier rush du samedi, les équipes coupent les notifications et j'ai payé des boîtiers qui ne servent à rien. Et si la boîte disparaît dans un an, je me retrouve avec du matériel orphelin sur 30 sites.",
+  "would_change_my_mind": "Un pilote gratuit ou remboursé sur 2-3 de mes sites pendant un mois, avec un taux de fausses alertes mesuré et un gain chiffré (couverts en plus, temps d'attente réduit) en euros par site.",
+  "price_too_cheap": 10,
+  "price_cheap": 25,
+  "price_expensive": 79,
+  "price_too_expensive": 149
+}

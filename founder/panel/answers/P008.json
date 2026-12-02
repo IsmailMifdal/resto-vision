@@ -1,0 +1,13 @@
+{
+  "id": "P008",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Un fondateur seul, zéro client, et on me demande de faire analyser mon personnel par ses boîtiers : même gratuit, le risque CSE et CNIL retombe sur moi, pas sur lui. Je ne serai pas le cobaye d'une startup sans références.",
+  "objection": "Qui assure le support si le fondateur est malade ou lâche l'affaire, et qui me défend si un salarié ou le CSE conteste la surveillance ? Un dossier RGPD 'prêt à l'emploi' ne remplace pas un avocat ni un retour d'un autre franchisé.",
+  "would_change_my_mind": "Un autre franchisé ou réseau que je connais qui l'a fait tourner plusieurs mois sans problème avec son CSE, et le dossier conformité validé par un juriste ou un DPO externe.",
+  "price_too_cheap": 15,
+  "price_cheap": 39,
+  "price_expensive": 99,
+  "price_too_expensive": 180
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P003",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Le « service lent » dans mes avis, je le vois bien, mais je ne vais pas brancher un boîtier d'un fondateur seul sans aucun client sur mes caméras, avec un guide d'installation, dans tous mes restos. J'attends que mon installateur vidéo ou ma caisse me propose ce genre de truc.",
+  "objection": "Mes caméras sont mal placées ou de mauvaise qualité, je doute que ça détecte quoi que ce soit de fiable chez moi, et si la boîte disparaît dans un an je me retrouve avec des boîtiers morts.",
+  "would_change_my_mind": "Un essai gratuit sur un de mes restaurants, installé par eux ou par mon installateur, qui prouve que ça marche avec mes caméras actuelles et fait baisser les temps d'attente.",
+  "price_too_cheap": 10,
+  "price_cheap": 20,
+  "price_expensive": 49,
+  "price_too_expensive": 79
+}

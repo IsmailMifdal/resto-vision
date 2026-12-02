@@ -1,0 +1,13 @@
+{
+  "id": "P009",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Le prix est ridicule à l'échelle de mon réseau, ce n'est pas le sujet. Mais un fondateur seul, zéro client et une installation « avec un guide fourni » sur 30 sites : je ne mets pas ça dans mes salles en plein service sans savoir qui décroche quand ça tombe.",
+  "objection": "Fondateur seul, aucune référence : si le boîtier plante un samedi soir ou si la boîte ferme dans six mois, je me retrouve avec 30 boîtiers morts, des équipes perdues et une DSI qui me demande pourquoi j'ai branché un inconnu sur nos caméras.",
+  "would_change_my_mind": "Un pilote gratuit de 2-3 mois sur 2 sites, installé par eux, avec un contrat de support écrit (délai d'intervention, astreinte en service) et au moins une enseigne comparable qui l'utilise déjà et que je peux appeler.",
+  "price_too_cheap": 15,
+  "price_cheap": 39,
+  "price_expensive": 120,
+  "price_too_expensive": 200
+}

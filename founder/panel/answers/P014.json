@@ -1,0 +1,13 @@
+{
+  "id": "P014",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Gratuit ou pas, un pilote me coûte du temps de manager et du crédit auprès de mes équipes, et je n'ai toujours aucun chiffre en euros par restaurant. Avec un fondateur seul et zéro client, je ne mets pas mes serveurs en cobayes cette semaine.",
+  "objection": "Mes serveurs vont le vivre comme du flicage par caméra, avec un boîtier qui sonne pendant le coup de feu ; si la salle le rejette, l'outil est mort, et un gars seul ne sera pas là un samedi soir quand ça déraille.",
+  "would_change_my_mind": "Le bilan d'un vrai restaurant comparable au mien, avec le gain en euros par mois et l'avis des serveurs et du manager, que je puisse appeler.",
+  "price_too_cheap": 10,
+  "price_cheap": 25,
+  "price_expensive": 79,
+  "price_too_expensive": 150
+}

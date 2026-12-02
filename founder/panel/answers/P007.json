@@ -1,0 +1,13 @@
+{
+  "id": "P007",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Un fondateur seul, zéro client, et toujours aucun chiffre en euros par restaurant : je ne mets pas ça dans mes salles sur un coup de tête. Et même gratuit, brancher un boîtier sur les caméras passe par mon comité et souvent par la tête de réseau, donc rien ne bouge avant plusieurs mois.",
+  "objection": "Qui me garantit que le gars est encore là dans six mois et que ça rapporte vraiment quelque chose ? Moins d'attente, très bien, mais combien de couverts ou d'euros en plus par restaurant ? Et je n'ai pas envie d'avoir le CSE et le franchiseur sur le dos pour un test.",
+  "would_change_my_mind": "Un vrai résultat chiffré chez un autre franchisé ou une autre chaîne comparable (gain en euros par restaurant et par mois), avec un contact que je peux appeler, et le feu vert de ma tête de réseau.",
+  "price_too_cheap": 10,
+  "price_cheap": 25,
+  "price_expensive": 79,
+  "price_too_expensive": 150
+}

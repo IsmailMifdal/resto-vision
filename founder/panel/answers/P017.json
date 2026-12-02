@@ -1,0 +1,13 @@
+{
+  "id": "P017",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Sur 60 sites, je ne branche pas un boîtier d'un fondateur seul sans aucun client sur nos caméras et notre réseau, même gratuitement : passer en CSE, faire valider par le DPO et la sécurité, ça me coûte des mois pour un pilote qui peut disparaître. Et mon prestataire vidéo ou ma caisse finira sûrement par proposer ça.",
+  "objection": "Des caméras qui suivent ce que font les serveurs, c'est vu comme de la surveillance du personnel : CSE, CNIL, risque d'image si ça fuite dans la presse. Un dossier conformité tout fait par une startup de deux mois ne me couvre pas, c'est moi qui porte le risque.",
+  "would_change_my_mind": "Des références chez un autre réseau connu en France plus une validation écrite par notre DPO ou un avocat RGPD, et idéalement que ça passe par notre intégrateur vidéo actuel.",
+  "price_too_cheap": 15,
+  "price_cheap": 39,
+  "price_expensive": 99,
+  "price_too_expensive": 180
+}

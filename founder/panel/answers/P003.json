@@ -1,0 +1,13 @@
+{
+  "id": "P003",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Le « service lent » dans mes avis Google, je le vois bien, mais je ne vais pas brancher le boîtier d'un fondateur seul sans aucun client sur mes caméras. J'attends que mon installateur vidéo ou ma caisse me propose ça, avec quelqu'un que je connais derrière.",
+  "objection": "Mes caméras sont mal placées ou de mauvaise qualité. L'audit me dira sûrement que ça ne va pas, et derrière il faudra que je fasse revenir mon installateur, que j'aille voir le franchiseur et que je gère le CSE pour un pilote. Trop de tracas pour un truc qui n'a encore tourné chez personne.",
+  "would_change_my_mind": "Que mon installateur vidéo actuel ou mon éditeur de caisse le propose et l'installe lui-même, ou qu'un autre franchisé de mon réseau me montre des chiffres réels.",
+  "price_too_cheap": 10,
+  "price_cheap": 25,
+  "price_expensive": 59,
+  "price_too_expensive": 90
+}

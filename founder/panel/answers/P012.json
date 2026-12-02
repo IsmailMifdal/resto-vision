@@ -1,0 +1,13 @@
+{
+  "id": "P012",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "price",
+  "reason": "Un pilote gratuit sur un seul site, sans toucher mon budget investissement déjà engagé, avec audit caméras et dossier RGPD/CSE fourni : c'est exactement le genre de test que j'aime lancer. Mais je le prends comme un test, pas comme un achat, et je ne déploierai sur 60 sites que si le bilan est béton.",
+  "objection": "Un fondateur seul, zéro client, et un boîtier branché sur le réseau caméras de mes restaurants : ma DSI et mon CSE vont tiquer, et mes managers n'ont pas besoin d'une alerte de plus sur le dos. Qui me support à 60 sites si le fondateur est malade ou lâche l'affaire ?",
+  "would_change_my_mind": "",
+  "price_too_cheap": 15,
+  "price_cheap": 30,
+  "price_expensive": 90,
+  "price_too_expensive": 150
+}

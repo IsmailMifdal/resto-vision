@@ -1,0 +1,13 @@
+{
+  "id": "P001",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Un fondateur seul, zéro client, et un outil qui analyse ce que filment nos caméras : même gratuit, ça m'oblige à passer devant le CSE et à exposer la marque pour un pilote. Je ne prends pas ce risque social et juridique avec une boîte qui n'a encore rien prouvé chez personne.",
+  "objection": "Le personnel et le CSE vont y voir de la surveillance des serveurs, quoi qu'on dise sur les images qui restent sur place, et si ça fuit dans la presse ou sur les réseaux, c'est l'image du réseau qui prend. Et derrière, encore des alertes pour des managers déjà débordés.",
+  "would_change_my_mind": "Un premier réseau français comparable qui l'a déployé, avec un avis CNIL ou d'un avocat en droit social validant le dossier, et un CSE qui l'a accepté sans conflit, que je puisse appeler.",
+  "price_too_cheap": 15,
+  "price_cheap": 39,
+  "price_expensive": 99,
+  "price_too_expensive": 180
+}

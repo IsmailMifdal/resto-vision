@@ -1,0 +1,13 @@
+{
+  "id": "P005",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Brancher un boîtier inconnu sur le réseau caméras d'une chaîne de 60 sites, avec un fondateur seul et zéro client, ça ne passe ni ma DSI ni mon CSE en un mois, même gratuit. Le prix n'est pas le sujet, c'est le risque de mobiliser mes équipes pour une boîte qui peut disparaître ou ne pas suivre si ça marche.",
+  "objection": "Un fondateur seul ne peut pas tenir 60 sites en support pendant le service, et je ne sais pas ce que mes serveurs vont penser d'un système qui les alerte et les surveille via les caméras ; en plus mes caméras sont mal placées dans pas mal de restos.",
+  "would_change_my_mind": "Un premier réseau de taille comparable qui l'utilise déjà, avec des managers et serveurs que je peux appeler et qui me disent que les alertes sont justes et pas flicage, plus une validation sécurité réseau du boîtier par ma DSI.",
+  "price_too_cheap": 15,
+  "price_cheap": 39,
+  "price_expensive": 120,
+  "price_too_expensive": 250
+}

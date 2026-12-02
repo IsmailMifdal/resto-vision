@@ -1,0 +1,13 @@
+{
+  "id": "P009",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Même gratuit, un pilote branché sur nos caméras, ça mobilise ma DSI, mon DPO, le CSE et un directeur de site en plein service : je ne lance pas ça avec un fondateur seul qui n'a aucun client. Je préfère attendre que d'autres réseaux essuient les plâtres.",
+  "objection": "Fondateur seul, zéro référence : s'il tombe malade ou si le boîtier plante un samedi soir, personne ne répond, et c'est moi qui porte le risque RGPD vidéo devant le CSE.",
+  "would_change_my_mind": "Deux ou trois références vérifiables d'autres réseaux de restauration en production, que je peux appeler, plus un vrai support joignable pendant le service assuré par plus d'une personne.",
+  "price_too_cheap": 15,
+  "price_cheap": 39,
+  "price_expensive": 99,
+  "price_too_expensive": 180
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P012",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Le prix d'un pilote, c'est rien pour nous, le problème n'est pas là. Brancher un boîtier d'un fondateur seul, sans aucun client, sur le réseau caméras de nos sites, ça passe d'abord par la sécu SI, le DPO et la CNIL, et ça ne se fait pas en un mois.",
+  "objection": "Un boîtier inconnu sur notre réseau vidéo, une boîte d'une personne qui peut disparaître demain, et encore une alerte de plus pour des managers qui n'ont déjà pas le temps de regarder ce qu'on leur envoie.",
+  "would_change_my_mind": "Un pilote gratuit de 2-3 mois sur deux sites, installé par le fondateur lui-même, avec un dossier sécurité/RGPD complet et un premier client de restauration que je peux appeler.",
+  "price_too_cheap": 100,
+  "price_cheap": 250,
+  "price_expensive": 900,
+  "price_too_expensive": 2000
+}

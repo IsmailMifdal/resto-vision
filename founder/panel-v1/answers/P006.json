@@ -1,0 +1,13 @@
+{
+  "id": "P006",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Une boîte d'un seul fondateur, zéro client, aucun chiffre de gain par restaurant : je ne mets pas ça sur mes caméras. Si c'est utile, ma caisse ou mon installateur vidéo me le proposera.",
+  "objection": "Quel gain réel en euros par restaurant ? Je n'ai vu aucun chiffre, et si le fondateur disparaît, j'ai des boîtiers morts sur tous mes sites.",
+  "would_change_my_mind": "Un pilote gratuit sur un de mes restaurants avec un gain chiffré (tables tournées, ticket moyen) visible dans mon reporting du lundi, ou une proposition via mon fournisseur de caisse.",
+  "price_too_cheap": 10,
+  "price_cheap": 20,
+  "price_expensive": 39,
+  "price_too_expensive": 60
+}

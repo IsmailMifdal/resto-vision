@@ -1,0 +1,93 @@
+{
+ "n": 20,
+ "seed": 922335,
+ "customer": {
+  "business": "RestoVision : boîtier d'IA sur les caméras existantes qui suit l'état des tables et la file d'attente et alerte l'équipe",
+  "target": "Décideurs opérations ou direction de chaînes et franchises de restauration multi-sites en France (directeur des opérations, franchisé multi-unités, DSI de réseau)",
+  "where": "France entière",
+  "age": [
+   30,
+   58
+  ],
+  "segments": [
+   {
+    "name": "Franchisé multi-unités (3 à 10 restaurants)",
+    "share": 0.45,
+    "income": [
+     45000,
+     110000
+    ]
+   },
+   {
+    "name": "Directeur des opérations d'un réseau moyen (10 à 60 sites)",
+    "share": 0.35,
+    "income": [
+     60000,
+     120000
+    ]
+   },
+   {
+    "name": "Direction opérations ou DSI d'une grande chaîne (60+ sites)",
+    "share": 0.2,
+    "income": [
+     80000,
+     170000
+    ]
+   }
+  ],
+  "behaviours": [
+   {
+    "name": "Obsédé par le ROI",
+    "share": 0.22,
+    "how": "N'achète rien sans un gain chiffré en euros par site et un retour sur investissement en moins d'un an."
+   },
+   {
+    "name": "Prudent sur le juridique et le social",
+    "share": 0.15,
+    "how": "Pense d'abord CNIL, représentants du personnel et image de marque dès qu'on parle de caméras."
+   },
+   {
+    "name": "Fidèle à ses fournisseurs actuels",
+    "share": 0.15,
+    "how": "Préfère attendre que sa caisse ou son installateur vidéo propose la fonction."
+   },
+   {
+    "name": "Testeur de nouveautés",
+    "share": 0.12,
+    "how": "Aime lancer des pilotes sur un ou deux sites pour voir."
+   },
+   {
+    "name": "Achats centralisés et lents",
+    "share": 0.12,
+    "how": "Tout passe par un appel d'offres ou un comité, cycle de plusieurs mois."
+   },
+   {
+    "name": "Méfiant envers les petites startups",
+    "share": 0.12,
+    "how": "Demande des références clients, la solidité de l'entreprise et qui assure le support."
+   },
+   {
+    "name": "Terrain, proche des équipes",
+    "share": 0.12,
+    "how": "Juge un outil sur ce qu'en disent les managers et les serveurs en salle."
+   }
+  ],
+  "objections": [
+   "Quel gain réel en euros par restaurant ? Je n'ai vu aucun chiffre.",
+   "Filmer et analyser le personnel : CNIL, CSE, ça va me créer des problèmes.",
+   "Fondateur seul, aucune référence client : qui assure le support si ça plante en plein service ?",
+   "Mes caméras actuelles sont mal placées ou de mauvaise qualité, ça ne marchera pas chez moi.",
+   "Les équipes vont couper les alertes au premier rush s'il y a des fausses alertes.",
+   "Ma caisse ou mon prestataire vidéo fera bientôt la même chose.",
+   "Encore un écran et un outil de plus pour des managers déjà débordés."
+  ],
+  "habits": [
+   "tu fais le tour de tes restaurants une fois par semaine",
+   "tu reçois chaque lundi un reporting chiffres d'affaires et ticket moyen par site",
+   "tu lis les avis Google de tes restaurants et tu vois revenir « service lent »",
+   "ton budget investissement de l'année est déjà en grande partie engagé",
+   "tu as déjà installé des caméras pour la sécurité et l'assurance"
+  ]
+ },
+ "pitch": "« Zéro table oubliée » — pilote RestoVision, une jeune entreprise française (fondateur seul, produit déjà fonctionnel, démo en ligne, pas encore de client : vous seriez parmi les 5 premiers réseaux).\nLe résultat visé : aucune table n'attend plus de X minutes sans être servie. Un boîtier branché sur vos caméras existantes repère les clients pas encore servis, les tables à débarrasser et la file, et alerte le serveur concerné. Les images restent dans le restaurant ; seuls des événements texte sortent.\nPilote gratuit de 60 jours sur 1 à 2 restaurants, installé et réglé par le fondateur sur place ou à distance, avec un audit préalable de vos caméras : si elles ne conviennent pas, on vous le dit avant de commencer.\nFourni : un dossier conformité prêt à l'emploi (analyse d'impact RGPD, note d'information du CSE et des salariés, affichage), et un bilan chiffré avant/après à la fin (attente, tables tournées, taux de fausses alertes mesuré).\nEnsuite : 39 € par mois et par restaurant (59 € avec tableau de bord multi-sites et support joignable pendant le service), boîtier inclus, sans frais d'entrée. Résiliable chaque mois. Si l'entreprise s'arrête, le code du boîtier est remis en open source pour que vous le gardiez.\nEngagement : si l'attente moyenne mesurée ne baisse pas pendant le pilote, vous ne payez rien et rendez le boîtier. Offre limitée aux 5 premiers réseaux, jusqu'au 31 mars 2027."
+}

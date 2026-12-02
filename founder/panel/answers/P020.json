@@ -1,0 +1,13 @@
+{
+  "id": "P020",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Le pilote gratuit, c'est bien, mais il me coûte quand même du temps : CSE, validation DSI d'un boîtier inconnu sur le réseau caméras, managers à former. Je ne mobilise pas mes équipes pour un fondateur seul sans aucune référence, et rien ici ne me chiffre un gain en euros par site.",
+  "objection": "Un fondateur seul, zéro client : si le boîtier plante un samedi soir sur 40 sites, personne ne décroche. Et 'l'attente baisse' ne me dit pas combien d'euros je gagne par restaurant.",
+  "would_change_my_mind": "Un premier réseau client qui me montre son bilan avant/après en euros par site (couverts ou tables en plus), plus un partenaire installateur ou intégrateur qui garantit le support pendant le service.",
+  "price_too_cheap": 15,
+  "price_cheap": 39,
+  "price_expensive": 120,
+  "price_too_expensive": 200
+}
