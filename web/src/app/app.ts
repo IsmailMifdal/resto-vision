@@ -1,6 +1,7 @@
 import { Component, computed, effect, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AnnouncerService } from './core/announcer.service';
+import { FeaturesService } from './core/features';
 import { LiveService } from './core/live.service';
 import { SessionService } from './core/session.service';
 
@@ -18,6 +19,8 @@ export class App {
   /** Démarré ici pour annoncer les alertes quel que soit l'écran ouvert. */
   private readonly announcer = inject(AnnouncerService);
   protected readonly sessions = inject(SessionService);
+  /** Fonctions hors offre pilote : leurs entrées du menu sont masquées. */
+  protected readonly features = inject(FeaturesService);
 
   /** L'état de la salle en une ligne, visible depuis tous les écrans. */
   protected readonly summary = computed(() => {
@@ -48,8 +51,13 @@ export class App {
   constructor() {
     // La connexion en direct suit la session : ouverte à la connexion, fermée à la déconnexion.
     effect(() => {
-      if (this.sessions.session()) this.live.start();
-      else this.live.stop();
+      if (this.sessions.session()) {
+        this.live.start();
+        this.features.load().subscribe();
+      } else {
+        this.live.stop();
+        this.features.reset();
+      }
     });
   }
 

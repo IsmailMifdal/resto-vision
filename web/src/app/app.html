@@ -34,10 +34,12 @@
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2h9v12h-9zM6 5h4.5M6 8h4.5M6 11h2.5"/></svg>
           <span>Journal</span>
         </a>
-        <a routerLink="/stock" routerLinkActive="active">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5 8 2l6 3v6l-6 3-6-3zM2 5l6 3 6-3M8 8v6"/></svg>
-          <span>Stock</span>
-        </a>
+        @if (features.current().stock) {
+          <a routerLink="/stock" routerLinkActive="active">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5 8 2l6 3v6l-6 3-6-3zM2 5l6 3 6-3M8 8v6"/></svg>
+            <span>Stock</span>
+          </a>
+        }
         <a routerLink="/zones" routerLinkActive="active">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5 9.5 2.5l3.5 4-2 6.5-6.5.5z"/><circle cx="3" cy="4.5" r="1"/><circle cx="9.5" cy="2.5" r="1"/><circle cx="13" cy="6.5" r="1"/><circle cx="11" cy="13" r="1"/><circle cx="4.5" cy="13.5" r="1"/></svg>
           <span>Zones</span>
@@ -46,10 +48,12 @@
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4.5h7M12.5 4.5H14M2 11.5h1.5M7 11.5h7"/><circle cx="10.75" cy="4.5" r="1.75"/><circle cx="5.25" cy="11.5" r="1.75"/></svg>
           <span>Réglages</span>
         </a>
-        <a routerLink="/a-venir" routerLinkActive="active">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.75 2.75L11.5 8.5h-8"/></svg>
-          <span>À venir</span>
-        </a>
+        @if (features.current().roadmap) {
+          <a routerLink="/a-venir" routerLinkActive="active">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.75 2.75L11.5 8.5h-8"/></svg>
+            <span>À venir</span>
+          </a>
+        }
       </nav>
     </aside>
 

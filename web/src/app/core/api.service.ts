@@ -96,6 +96,9 @@ export class ApiService {
   updateMode(mode: ServiceMode, measureDays: number | null): Observable<RestaurantSettings> {
     return this.http.put<RestaurantSettings>(`${API_URL}/restaurant/mode`, { mode, measureDays });
   }
+  updateServiceHours(serviceHours: string): Observable<RestaurantSettings> {
+    return this.http.put<RestaurantSettings>(`${API_URL}/restaurant/service-hours`, { serviceHours });
+  }
   updateLocation(latitude: number | null, longitude: number | null): Observable<RestaurantSettings> {
     return this.http.put<RestaurantSettings>(`${API_URL}/restaurant/location`, { latitude, longitude });
   }

@@ -228,6 +228,8 @@ export interface RestaurantSettings {
   /** Dernière période de mesure, la période « avant » du bilan. */
   measureStartedAt: string | null;
   measureEndedAt: string | null;
+  /** Heures de service, « 11:30-14:30,19:00-22:30 » : l'alerte « boîtier hors ligne » ne part que pendant le service. */
+  serviceHours: string;
 }
 
 /** Le rapport d'une journée, en phrases. */
