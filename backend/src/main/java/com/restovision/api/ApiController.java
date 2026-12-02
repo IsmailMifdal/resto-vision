@@ -5,6 +5,12 @@ import com.restovision.multisite.GroupComparisonService;
 import com.restovision.report.ReportMailer;
 import java.util.Map;
 import com.restovision.alert.AlertJournalService;
+import com.restovision.api.Dtos.PilotReportDto;
+import com.restovision.pilot.PilotReportPdf;
+import org.springframework.http.ContentDisposition;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import com.restovision.api.Dtos.FalseAlarmRequest;
 import com.restovision.api.Dtos.JournalDto;
 import java.time.Instant;
@@ -166,6 +172,22 @@ public class ApiController {
     @PutMapping("/restaurant/mode")
     public RestaurantDto updateMode(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody ModeUpdate update) {
         return queries.updateMode(restaurantOf(jwt), update);
+    }
+
+    /** Bilan avant/après du pilote : la période de mesure comparée à la période en mode actif. Réservé au gérant. */
+    @GetMapping("/pilot/report")
+    public PilotReportDto pilotReport(@AuthenticationPrincipal Jwt jwt) {
+        return queries.pilotReport(restaurantOf(jwt));
+    }
+
+    /** Le même bilan sur une page PDF, à remettre au client. */
+    @GetMapping(value = "/pilot/report.pdf", produces = MediaType.APPLICATION_PDF_VALUE)
+    public ResponseEntity<byte[]> pilotReportPdf(@AuthenticationPrincipal Jwt jwt) {
+        PilotReportDto report = queries.pilotReport(restaurantOf(jwt));
+        return ResponseEntity.ok()
+                .header(HttpHeaders.CONTENT_DISPOSITION, ContentDisposition.attachment()
+                        .filename("bilan-pilote-" + report.restaurantCode() + ".pdf").build().toString())
+                .body(PilotReportPdf.render(report, journalZone));
     }
 
     /** Affluence attendue heure par heure. Sans date : demain. */

@@ -2,6 +2,8 @@ package com.restovision.api;
 
 import com.restovision.api.Dtos.LocationUpdate;
 import com.restovision.api.Dtos.ModeUpdate;
+import com.restovision.api.Dtos.PilotReportDto;
+import com.restovision.pilot.PilotReportService;
 import com.restovision.pilot.ServiceModeService;
 import com.restovision.api.Dtos.RestaurantDto;
 import com.restovision.api.Dtos.ForecastDto;
@@ -47,12 +49,15 @@ public class RestaurantQueryService {
     private final DailyReportService dailyReports;
     private final ForecastService forecasts;
     private final ServiceModeService modes;
+    private final PilotReportService pilotReports;
 
     public RestaurantQueryService(RestaurantRepository restaurants, ZoneRepository zones, AlertRepository alerts,
                                   AlertRuleRepository rules, StatsService stats, LiveNotifier notifier,
                                   HistoryService history, DailyReportService dailyReports,
-                                  ForecastService forecasts, ServiceModeService modes) {
+                                  ForecastService forecasts, ServiceModeService modes,
+                                  PilotReportService pilotReports) {
         this.modes = modes;
+        this.pilotReports = pilotReports;
         this.restaurants = restaurants;
         this.zones = zones;
         this.alerts = alerts;
@@ -125,6 +130,11 @@ public class RestaurantQueryService {
     @Transactional(readOnly = true)
     public RestaurantDto restaurantSettings(String restaurantCode) {
         return RestaurantDto.of(restaurant(restaurantCode));
+    }
+
+    @Transactional(readOnly = true)
+    public PilotReportDto pilotReport(String restaurantCode) {
+        return pilotReports.report(restaurant(restaurantCode), Instant.now());
     }
 
     /** Passe le restaurant en mode mesure (nouvelle mesure) ou en mode actif. */

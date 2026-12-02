@@ -127,6 +127,26 @@ public final class Dtos {
         }
     }
 
+    /**
+     * Indicateurs d'une période du pilote, du `from` au `to`. Durées en secondes, null quand rien n'a été mesuré.
+     * `waits` : attentes « client non servi » terminées ; `waitsOverThreshold` : celles qui ont atteint le seuil
+     * d'alerte ; `seatingsPerService` : tables tournées par service (déjeuner ou dîner où des clients sont venus) ;
+     * `falseAlarmRate` : fausses / total, entre 0 et 1, null sans alerte (toujours le cas pendant la mesure).
+     */
+    public record PilotPeriodDto(Instant from, Instant to, double days, int waits, Integer averageWaitSeconds,
+                                 Integer medianWaitSeconds, int waitsOverThreshold, Integer averageToClearSeconds,
+                                 int seatings, int services, Double seatingsPerService, int alerts, int falseAlarms,
+                                 Double falseAlarmRate) {}
+
+    /**
+     * Bilan avant/après d'un pilote : `before` est la période de mesure (sans alertes), `after` la période en mode
+     * actif ; l'une ou l'autre est nulle tant qu'elle n'a pas commencé. `waitChange` : évolution de l'attente
+     * moyenne (−0,25 = 25 % de moins), null sans les deux mesures. Aucun nom de salarié, aucune image.
+     */
+    public record PilotReportDto(String restaurantCode, String restaurantName, ServiceMode mode,
+                                 int thresholdSeconds, Instant generatedAt, PilotPeriodDto before,
+                                 PilotPeriodDto after, Double waitChange) {}
+
     /** Changement de mode. `measureDays` : durée d'une nouvelle mesure, 7 jours si absent. */
     public record ModeUpdate(@NotNull ServiceMode mode, @Min(1) @Max(60) Integer measureDays) {}
 

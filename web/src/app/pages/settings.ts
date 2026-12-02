@@ -212,7 +212,6 @@ export class SettingsPage implements OnInit {
     this.api.updateMode(mode, mode === 'MESURE' ? this.measureDays() : null).subscribe({
       next: (restaurant) => {
         this.live.restaurant.set(restaurant);
-        this.saved.set(new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
         this.error.set(null);
       },
       error: () => this.error.set('Le mode n’a pas pu être changé.'),

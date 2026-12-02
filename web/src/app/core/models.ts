@@ -185,6 +185,36 @@ export interface Forecast {
 /** Pilote : MESURE = tables suivies, aucune alerte envoyée (période « avant ») ; ACTIF = fonctionnement normal. */
 export type ServiceMode = 'MESURE' | 'ACTIF';
 
+/** Indicateurs d'une période du pilote. Durées en secondes, null quand rien n'a été mesuré. */
+export interface PilotPeriod {
+  from: string;
+  to: string;
+  days: number;
+  waits: number;
+  averageWaitSeconds: number | null;
+  medianWaitSeconds: number | null;
+  waitsOverThreshold: number;
+  averageToClearSeconds: number | null;
+  seatings: number;
+  services: number;
+  seatingsPerService: number | null;
+  alerts: number;
+  falseAlarms: number;
+  falseAlarmRate: number | null;
+}
+
+/** Bilan avant (mesure, sans alertes) / après (alertes actives). `waitChange` : -0.25 = 25 % d'attente en moins. */
+export interface PilotReport {
+  restaurantCode: string;
+  restaurantName: string;
+  mode: ServiceMode;
+  thresholdSeconds: number;
+  generatedAt: string;
+  before: PilotPeriod | null;
+  after: PilotPeriod | null;
+  waitChange: number | null;
+}
+
 export interface RestaurantSettings {
   code: string;
   name: string;
