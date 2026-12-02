@@ -31,3 +31,5 @@ restovision:
     check-interval-ms: 3600000
   ops:
     check-interval-ms: 3600000
+  retention:
+    cron: "-"
