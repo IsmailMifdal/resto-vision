@@ -130,7 +130,7 @@ public class DemoDataSeeder implements CommandLineRunner {
     }
 
     /** `slowerBy` : secondes d'attente en plus à chaque service, pour donner à un site de démo son caractère. */
-    static List<ZoneEvent> serviceDay(Zone table, int tableNumber, LocalDate date, ZoneId timezone, Instant now,
+    public static List<ZoneEvent> serviceDay(Zone table, int tableNumber, LocalDate date, ZoneId timezone, Instant now,
                                       int slowerBy) {
         Random random = new Random(date.toEpochDay() * 31 + tableNumber);
         boolean busyEvening = date.getDayOfWeek() == DayOfWeek.FRIDAY || date.getDayOfWeek() == DayOfWeek.SATURDAY;

@@ -7,6 +7,7 @@ import java.util.List;
 import com.restovision.domain.Alert;
 import com.restovision.domain.AlertRule;
 import com.restovision.domain.AlertType;
+import com.restovision.domain.FalseAlarmReason;
 import com.restovision.domain.Restaurant;
 import com.restovision.domain.ServiceMode;
 import com.restovision.domain.TableState;
@@ -35,12 +36,32 @@ public final class Dtos {
     }
 
     public record AlertDto(UUID id, AlertType type, String zoneCode, String message,
-                           Instant createdAt, Instant acknowledgedAt, Instant resolvedAt) {
+                           Instant createdAt, Instant acknowledgedAt, Instant resolvedAt,
+                           Instant falseAlarmAt, FalseAlarmReason falseAlarmReason) {
         public static AlertDto of(Alert a) {
             return new AlertDto(a.getId(), a.getType(), a.getZone().getCode(), a.getMessage(),
-                    a.getCreatedAt(), a.getAcknowledgedAt(), a.getResolvedAt());
+                    a.getCreatedAt(), a.getAcknowledgedAt(), a.getResolvedAt(),
+                    a.getFalseAlarmAt(), a.getFalseAlarmReason());
         }
     }
+
+    /** Signalement d'une fausse alerte ; le motif est facultatif. */
+    public record FalseAlarmRequest(FalseAlarmReason reason) {}
+
+    /**
+     * Une alerte du journal du site. `reportedBy` : compte qui a signalé la fausse alerte, seulement pour le gérant
+     * (null pour l'équipe), et jamais repris dans un rapport ou un export.
+     */
+    public record JournalEntryDto(UUID id, AlertType type, String zoneCode, String message, Instant createdAt,
+                                  Instant acknowledgedAt, Instant resolvedAt, Instant falseAlarmAt,
+                                  FalseAlarmReason falseAlarmReason, String reportedBy) {}
+
+    /**
+     * Journal des alertes d'un site, du jour `from` au jour `to` inclus. `falseAlarmRate` : fausses / total,
+     * entre 0 et 1, null sans alerte sur la période.
+     */
+    public record JournalDto(LocalDate from, LocalDate to, int total, int falseAlarms, Double falseAlarmRate,
+                             List<JournalEntryDto> entries) {}
 
     public record AlertRuleDto(UUID id, AlertType type, int threshold, boolean enabled) {
         public static AlertRuleDto of(AlertRule r) {
@@ -98,13 +119,36 @@ public final class Dtos {
      */
     public record RestaurantDto(String code, String name, Double latitude, Double longitude, ServiceMode mode,
                                 Instant modeSince, int measureDays, Instant measureEndsAt,
-                                Instant measureStartedAt, Instant measureEndedAt) {
+                                Instant measureStartedAt, Instant measureEndedAt, String serviceHours) {
         public static RestaurantDto of(Restaurant r) {
             return new RestaurantDto(r.getCode(), r.getName(), r.getLatitude(), r.getLongitude(), r.getMode(),
                     r.getModeSince(), r.getMeasureDays(), r.measureEndsAt(), r.getMeasureStartedAt(),
-                    r.getMeasureEndedAt());
+                    r.getMeasureEndedAt(), r.getServiceHours());
         }
     }
+
+    /** Heures de service : « 11:30-14:30,19:00-22:30 ». */
+    public record ServiceHoursUpdate(@NotBlank @jakarta.validation.constraints.Size(max = 100) String serviceHours) {}
+
+    /**
+     * Indicateurs d'une période du pilote, du `from` au `to`. Durées en secondes, null quand rien n'a été mesuré.
+     * `waits` : attentes « client non servi » terminées ; `waitsOverThreshold` : celles qui ont atteint le seuil
+     * d'alerte ; `seatingsPerService` : tables tournées par service (déjeuner ou dîner où des clients sont venus) ;
+     * `falseAlarmRate` : fausses / total, entre 0 et 1, null sans alerte (toujours le cas pendant la mesure).
+     */
+    public record PilotPeriodDto(Instant from, Instant to, double days, int waits, Integer averageWaitSeconds,
+                                 Integer medianWaitSeconds, int waitsOverThreshold, Integer averageToClearSeconds,
+                                 int seatings, int services, Double seatingsPerService, int alerts, int falseAlarms,
+                                 Double falseAlarmRate) {}
+
+    /**
+     * Bilan avant/après d'un pilote : `before` est la période de mesure (sans alertes), `after` la période en mode
+     * actif ; l'une ou l'autre est nulle tant qu'elle n'a pas commencé. `waitChange` : évolution de l'attente
+     * moyenne (−0,25 = 25 % de moins), null sans les deux mesures. Aucun nom de salarié, aucune image.
+     */
+    public record PilotReportDto(String restaurantCode, String restaurantName, ServiceMode mode,
+                                 int thresholdSeconds, Instant generatedAt, PilotPeriodDto before,
+                                 PilotPeriodDto after, Double waitChange) {}
 
     /** Changement de mode. `measureDays` : durée d'une nouvelle mesure, 7 jours si absent. */
     public record ModeUpdate(@NotNull ServiceMode mode, @Min(1) @Max(60) Integer measureDays) {}

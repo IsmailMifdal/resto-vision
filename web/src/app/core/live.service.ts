@@ -2,7 +2,7 @@ import { Injectable, inject, signal } from '@angular/core';
 import { Client } from '@stomp/stompjs';
 import { ApiService } from './api.service';
 import { WS_URL } from './config';
-import { Alert, Box, RestaurantSettings, Zone, upsertAlert, upsertZone } from './models';
+import { Alert, Box, FalseAlarmReason, RestaurantSettings, Zone, upsertAlert, upsertZone } from './models';
 import { SessionService } from './session.service';
 
 /** État en direct du restaurant : chargé une fois par l'API, puis tenu à jour par WebSocket. */
@@ -74,6 +74,14 @@ export class LiveService {
     this.api.acknowledge(alert.id).subscribe({
       next: (updated) => this.alerts.update((alerts) => upsertAlert(alerts, updated)),
       error: () => this.error.set('Impossible de prendre l’alerte en charge.'),
+    });
+  }
+
+  /** Signale une fausse alerte : elle est aussi prise en charge, donc plus annoncée. */
+  falseAlarm(alert: Alert, reason: FalseAlarmReason | null): void {
+    this.api.falseAlarm(alert.id, reason).subscribe({
+      next: (updated) => this.alerts.update((alerts) => upsertAlert(alerts, updated)),
+      error: () => this.error.set('Impossible de signaler la fausse alerte.'),
     });
   }
 

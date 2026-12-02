@@ -29,10 +29,12 @@ public class BoxService {
     private final LiveNotifier notifier;
     private final ReleaseTracker releases;
     private final long offlineAfterSeconds;
+    private final BoxOutageNotifier outages;
 
     public BoxService(RestaurantRepository restaurants, EdgeBoxRepository boxes, LiveNotifier notifier,
-                      ReleaseTracker releases,
+                      ReleaseTracker releases, BoxOutageNotifier outages,
                       @Value("${restovision.boxes.offline-after-seconds:90}") long offlineAfterSeconds) {
+        this.outages = outages;
         this.restaurants = restaurants;
         this.boxes = boxes;
         this.notifier = notifier;
@@ -42,6 +44,12 @@ public class BoxService {
 
     @Transactional
     public void heartbeat(EdgeEvent event) {
+        heartbeat(event, Instant.now());
+    }
+
+    /** Signal de vie reçu à `now` (heure du serveur). */
+    @Transactional
+    void heartbeat(EdgeEvent event, Instant now) {
         if (event.restaurantId() == null || event.boxId() == null || event.boxId().isBlank()) {
             log.warn("Signal de vie incomplet ignoré : {}", event);
             return;
@@ -54,12 +62,14 @@ public class BoxService {
         String boxId = event.boxId().strip();
         EdgeBox box = boxes.findByRestaurantAndBoxId(restaurant, boxId.length() > 120 ? boxId.substring(0, 120) : boxId)
                 .orElseGet(() -> new EdgeBox(restaurant, boxId.length() > 120 ? boxId.substring(0, 120) : boxId));
-        if (!box.isOnline() && box.getLastSeen() != null) {
+        Instant silentSince = box.getLastSeen();
+        if (!box.isOnline() && silentSince != null) {
             log.info("Boîtier {} de {} de nouveau en ligne", box.getBoxId(), restaurant.getCode());
+            outages.backOnline(box, silentSince, now);
         }
         // L'heure du serveur fait foi : l'horloge d'un boîtier peut dériver.
         box.heard(event.source(), event.version(), event.fps(), event.buffered() == null ? 0 : event.buffered(),
-                event.uptimeSeconds() == null ? 0 : event.uptimeSeconds(), Instant.now(), event.updateError());
+                event.uptimeSeconds() == null ? 0 : event.uptimeSeconds(), now, event.updateError());
         boxes.save(box);
         notifier.box(restaurant.getCode(), BoxDto.of(box, releases.latest()));
     }
@@ -71,6 +81,7 @@ public class BoxService {
         checkSilentBoxes(Instant.now());
     }
 
+    @Transactional
     void checkSilentBoxes(Instant now) {
         for (EdgeBox box : boxes.findByOnlineTrueAndLastSeenBefore(now.minusSeconds(offlineAfterSeconds))) {
             box.markOffline();
