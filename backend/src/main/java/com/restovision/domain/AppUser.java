@@ -32,6 +32,10 @@ public class AppUser {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     private Restaurant restaurant;
 
+    /** Mot de passe provisoire : il n'ouvre rien tant que son propriétaire n'en a pas choisi un autre. */
+    @Column(nullable = false)
+    private boolean mustChangePassword;
+
     protected AppUser() {}
 
     public AppUser(String email, String passwordHash, Role role, Restaurant restaurant) {
@@ -46,4 +50,17 @@ public class AppUser {
     public String getPasswordHash() { return passwordHash; }
     public Role getRole() { return role; }
     public Restaurant getRestaurant() { return restaurant; }
+    public boolean isMustChangePassword() { return mustChangePassword; }
+
+    /** Mot de passe donné par l'éditeur, à remplacer à la prochaine connexion. */
+    public void setTemporaryPassword(String hash) {
+        this.passwordHash = hash;
+        this.mustChangePassword = true;
+    }
+
+    /** Mot de passe choisi par le propriétaire du compte. */
+    public void setChosenPassword(String hash) {
+        this.passwordHash = hash;
+        this.mustChangePassword = false;
+    }
 }

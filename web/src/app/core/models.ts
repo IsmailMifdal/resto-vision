@@ -308,6 +308,12 @@ export interface Session {
   role: string;
 }
 
+/** Réponse à une connexion. Avec un mot de passe provisoire, il n'y a pas de jeton : il faut d'abord le remplacer. */
+export interface LoginAnswer extends Omit<Session, 'token'> {
+  token: string | null;
+  mustChangePassword: boolean;
+}
+
 export const STATE_LABELS: Record<TableState, string> = {
   EMPTY: 'Libre',
   WAITING: 'En attente',

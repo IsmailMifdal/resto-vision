@@ -8,7 +8,33 @@ Guide pour la personne qui installe le boîtier. Compter une demi-journée.
 - Un boîtier sur le même réseau que les caméras : mini-PC avec carte graphique, ou Jetson Orin Nano.
   Sans carte graphique l'analyse fonctionne, à 3 images par seconde environ.
 - Python 3.11 ou plus récent sur le boîtier.
-- Le restaurant créé côté serveur, avec son code (`restaurantId`) et un compte MQTT pour le boîtier.
+- Le restaurant créé côté serveur (étape 0), avec son code (`restaurantId`) et un compte MQTT pour le boîtier.
+
+## 0. Créer le restaurant (l'éditeur, avant de se déplacer)
+
+Sur le serveur, avec les mêmes variables que le backend (`DB_URL`, `DB_USER`, `DB_PASSWORD`) :
+
+```bash
+java -jar app.jar nouveau-site --code=bistrot-du-midi --nom="Bistrot du Midi" --email=gerant@exemple.fr
+```
+
+Avec Docker : `docker compose exec backend java -jar app.jar nouveau-site …`. Le serveur peut rester allumé.
+
+La commande crée le site, le compte du gérant et les alertes de départ (étape 5). Elle affiche les mots de passe
+provisoires et les réglages du boîtier et du broker, prêts à recopier. **Les mots de passe ne s'affichent qu'une
+fois** : les noter tout de suite et les donner de vive voix. Chacun choisit le sien, de 12 caractères au moins, à la
+première connexion ; d'ici là, le mot de passe provisoire n'ouvre aucun écran.
+
+| Option | À quoi elle sert |
+| --- | --- |
+| `--equipe=salle@exemple.fr` | Compte partagé pour la tablette de salle. Pas de compte par salarié (`CONFORMITE.md`, section 5). |
+| `--groupe=code --responsable=siege@exemple.fr` | Client avec plusieurs restaurants. À donner **dès le premier site** : un groupe ne s'ajoute pas après coup. Pour les sites suivants, redonner le même groupe et le même responsable. |
+| `--heures=11:30-14:30,19:00-22:30` | Heures de service, pour l'alerte « boîtier hors ligne ». |
+| `--mesure=7` | Durée de la mesure sans alertes, en jours. |
+
+- La mesure commence **au premier signal du boîtier**, pas à la création : le site peut être créé des jours avant.
+- Relancer la commande sur un code qui existe ne change rien, et le dit.
+- Mot de passe perdu : `java -jar app.jar nouveau-mot-de-passe --email=gerant@exemple.fr`.
 
 ## 1. Installer le logiciel du boîtier
 
@@ -18,8 +44,7 @@ pip install -r requirements.txt
 cp config/edge.example.json config/edge.json
 ```
 
-Dans `config/edge.json`, régler `restaurantId` et le bloc `mqtt` (adresse du serveur, `"tls": true`,
-`username`). Le mot de passe se met dans la variable d'environnement `RESTOVISION_MQTT_PASSWORD`,
+Dans `config/edge.json`, recopier `restaurantId` et le bloc `mqtt` affichés à l'étape 0, avec l'adresse du serveur. Le mot de passe se met dans la variable d'environnement `RESTOVISION_MQTT_PASSWORD`,
 pas dans le fichier.
 
 Dans `edge.json`, ajouter aussi la clé publique de l'éditeur, qui sert à vérifier les mises à jour :
@@ -88,8 +113,11 @@ Sans ce réglage, une table dressée et libre est vue « à débarrasser ».
 
 ## 5. Régler les alertes avec le gérant
 
-Page **Réglages** : à partir de combien de temps prévenir l'équipe. Pour démarrer : 5 minutes pour des clients
+Page **Réglages** : à partir de combien de temps prévenir l'équipe. Le site démarre avec 5 minutes pour des clients
 non servis, 3 minutes pour une table à débarrasser, 5 personnes dans la file.
+
+La mesure a commencé au premier signal du boîtier, donc pendant la pose. Si les zones ont été redessinées ensuite, la
+relancer pour ne garder que de bons chiffres : « Activer les alertes maintenant », puis « Commencer une mesure de 7 jours ».
 
 ## Avant de partir
 

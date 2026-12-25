@@ -186,5 +186,11 @@ public final class Dtos {
 
     public record LoginRequest(@NotBlank @Email String email, @NotBlank String password) {}
 
-    public record LoginResponse(String token, String restaurantCode, String restaurantName, String role) {}
+    /** `mustChangePassword` : le mot de passe est provisoire ; `token` est alors nul tant qu'il n'est pas remplacé. */
+    public record LoginResponse(String token, String restaurantCode, String restaurantName, String role,
+                                boolean mustChangePassword) {}
+
+    /** Remplace le mot de passe d'un compte, en prouvant qu'on connaît l'actuel. */
+    public record PasswordChange(@NotBlank @Email String email, @NotBlank String currentPassword,
+                                 @NotBlank String newPassword) {}
 }

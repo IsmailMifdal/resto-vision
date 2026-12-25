@@ -5,6 +5,7 @@ import com.restovision.waste.PlateReturn;
 import com.restovision.waste.PlateReturnRepository;
 import java.util.List;
 import com.restovision.alert.AlertService;
+import com.restovision.api.Dtos.RestaurantDto;
 import com.restovision.api.Dtos.ZoneDto;
 import com.restovision.domain.Restaurant;
 import com.restovision.domain.TableState;
@@ -120,6 +121,10 @@ public class EdgeEventService {
 
         if (type != ZoneType.EXIT) {
             events.save(new ZoneEvent(zone, zone.getState(), previous, zone.getPersons(), zone.getDishes(), at));
+        }
+        if (restaurant.isAwaitingMeasure()) {   // site neuf : la mesure commence avec le premier signal du boîtier
+            restaurant.startMeasure(now, restaurant.getMeasureDays());
+            notifier.restaurant(restaurant.getCode(), RestaurantDto.of(restaurant));
         }
         notifier.zone(restaurant.getCode(), ZoneDto.of(zone));
         alertService.evaluateZone(zone, now);

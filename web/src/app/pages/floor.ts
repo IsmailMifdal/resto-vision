@@ -49,8 +49,13 @@ interface Placed {
     @if (live.error()) { <p class="error notice">{{ live.error() }}</p> }
     @if (measureEnd(); as end) {
       <p class="measure notice" role="status">
-        <strong>Mesure en cours, alertes désactivées.</strong>
-        Les tables sont suivies pour mesurer l’attente avant RestoVision ; les alertes reprennent {{ end }}.
+        @if (awaitingBox()) {
+          <strong>En attente du boîtier.</strong>
+          La mesure commencera à son premier signal, sans alertes pour l’équipe.
+        } @else {
+          <strong>Mesure en cours, alertes désactivées.</strong>
+          Les tables sont suivies pour mesurer l’attente avant RestoVision ; les alertes reprennent {{ end }}.
+        }
       </p>
     }
 
@@ -252,6 +257,12 @@ export class FloorPage {
       ? 'le ' + end.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })
         + ' à ' + end.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
       : 'au passage en mode actif';
+  });
+
+  /** Site neuf : la mesure est prête mais le boîtier n'a encore rien envoyé. */
+  readonly awaitingBox = computed(() => {
+    const restaurant = this.live.restaurant();
+    return restaurant?.mode === 'MESURE' && !restaurant.modeSince;
   });
 
   readonly silent = computed(() => (this.live.boxes() ?? []).some((box) => !box.online));

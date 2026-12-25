@@ -50,8 +50,13 @@ const RULES: Record<AlertType, { title: string; unit: string; sentence: (thresho
       <div class="card panel">
         @if (live.restaurant(); as r) {
           @if (r.mode === 'MESURE') {
-            <p><strong>Mesure en cours, alertes désactivées.</strong></p>
-            <p class="muted small">Depuis le {{ day(r.modeSince) }}. Passage automatique en mode actif le {{ day(r.measureEndsAt) }}.</p>
+            @if (r.modeSince) {
+              <p><strong>Mesure en cours, alertes désactivées.</strong></p>
+              <p class="muted small">Depuis le {{ day(r.modeSince) }}. Passage automatique en mode actif le {{ day(r.measureEndsAt) }}.</p>
+            } @else {
+              <p><strong>En attente du boîtier, alertes désactivées.</strong></p>
+              <p class="muted small">La mesure de {{ r.measureDays }} jours commencera au premier signal du boîtier.</p>
+            }
             @if (canEdit) { <button type="button" (click)="setMode('ACTIF')">Activer les alertes maintenant</button> }
           } @else {
             <p><strong>Mode actif : l’équipe reçoit les alertes.</strong></p>
