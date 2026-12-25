@@ -37,6 +37,7 @@ import com.restovision.api.Dtos.AlertRuleDto;
 import com.restovision.api.Dtos.AlertRuleUpdate;
 import com.restovision.api.Dtos.LoginRequest;
 import com.restovision.api.Dtos.LoginResponse;
+import com.restovision.api.Dtos.PasswordChange;
 import com.restovision.api.Dtos.StatsDto;
 import com.restovision.api.Dtos.ZoneDto;
 import com.restovision.security.AuthService;
@@ -66,11 +67,14 @@ public class ApiController {
     private final AlertJournalService journal;
     private final FeatureFlags features;
     private final ZoneId journalZone;
+    private final boolean demo;
 
     public ApiController(AuthService auth, RestaurantQueryService queries, BoxService boxes, WasteService waste,
                          ReportMailer mailer, GroupComparisonService group, AlertJournalService journal,
                          FeatureFlags features,
-                         @Value("${restovision.timezone:Europe/Paris}") String timezone) {
+                         @Value("${restovision.timezone:Europe/Paris}") String timezone,
+                         @Value("${restovision.demo.enabled:false}") boolean demo) {
+        this.demo = demo;
         this.journal = journal;
         this.features = features;
         this.journalZone = ZoneId.of(timezone);
@@ -89,6 +93,18 @@ public class ApiController {
     @PostMapping("/auth/login")
     public LoginResponse login(@Valid @RequestBody LoginRequest request) {
         return auth.login(request.email(), request.password());
+    }
+
+    /** Remplace un mot de passe, provisoire ou non, et ouvre la session. */
+    @PostMapping("/auth/password")
+    public LoginResponse changePassword(@Valid @RequestBody PasswordChange request) {
+        return auth.changePassword(request.email(), request.currentPassword(), request.newPassword());
+    }
+
+    /** Pour la page de connexion : le compte de démonstration n'est proposé que s'il existe. */
+    @GetMapping("/auth/options")
+    public Map<String, Boolean> loginOptions() {
+        return Map.of("demo", demo);
     }
 
     /** Les fonctions activées, pour masquer les écrans hors offre pilote. */

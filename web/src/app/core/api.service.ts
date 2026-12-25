@@ -3,15 +3,23 @@ import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { API_URL } from './config';
 import {
-  Alert, AlertRule, Box, Day, DaySummary, Dish, FalseAlarmReason, Forecast, Group, ImportResult, Ingredient, Journal, Order, PilotReport, Report, RestaurantSettings, ServiceMode, Session, Stats, Stock, WasteDay, Zone,
+  Alert, AlertRule, Box, Day, DaySummary, Dish, FalseAlarmReason, Forecast, Group, ImportResult, Ingredient, Journal, LoginAnswer, Order, PilotReport, Report, RestaurantSettings, ServiceMode, Stats, Stock, WasteDay, Zone,
 } from './models';
 
 @Injectable({ providedIn: 'root' })
 export class ApiService {
   private readonly http = inject(HttpClient);
 
-  login(email: string, password: string): Observable<Session> {
-    return this.http.post<Session>(`${API_URL}/auth/login`, { email, password });
+  login(email: string, password: string): Observable<LoginAnswer> {
+    return this.http.post<LoginAnswer>(`${API_URL}/auth/login`, { email, password });
+  }
+  /** Remplace le mot de passe et ouvre la session. */
+  changePassword(email: string, currentPassword: string, newPassword: string): Observable<LoginAnswer> {
+    return this.http.post<LoginAnswer>(`${API_URL}/auth/password`, { email, currentPassword, newPassword });
+  }
+  /** `demo` : le serveur a un compte de démonstration à proposer. */
+  loginOptions(): Observable<{ demo: boolean }> {
+    return this.http.get<{ demo: boolean }>(`${API_URL}/auth/options`);
   }
   zones(): Observable<Zone[]> {
     return this.http.get<Zone[]>(`${API_URL}/zones`);

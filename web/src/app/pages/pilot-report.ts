@@ -28,7 +28,11 @@ interface Line {
       @if (!r.before) {
         <section class="card">
           <p><strong>La mesure n’a pas encore commencé.</strong></p>
-          <p class="muted">Le bilan compare une période de mesure, sans alertes, à la période qui suit. Commencez une mesure dans les <a routerLink="/reglages">Réglages</a>.</p>
+          @if (r.mode === 'MESURE') {
+            <p class="muted">Elle commencera au premier signal du boîtier. Le bilan la comparera ensuite à la période avec alertes.</p>
+          } @else {
+            <p class="muted">Le bilan compare une période de mesure, sans alertes, à la période qui suit. Commencez une mesure dans les <a routerLink="/reglages">Réglages</a>.</p>
+          }
         </section>
       } @else {
         <p class="headline">{{ headline(r) }}</p>

@@ -353,6 +353,8 @@ une de ces variables : `DB_URL`, `DB_USER`, `DB_PASSWORD`, `JWT_SECRET` (32 cara
   limité aux sujets de son restaurant, sur une liaison chiffrée. Côté boîtier, dans `edge.json` :
   `"mqtt": { "host": "...", "port": 8883, "tls": true, "username": "boitier-demo" }`, et le mot de passe dans
   la variable `RESTOVISION_MQTT_PASSWORD`.
+- **Créer un restaurant** : `java -jar app.jar nouveau-site --code=… --nom=… --email=…` crée le site, ses comptes et
+  ses alertes de départ, en mode mesure (`docs/INSTALLATION.md`, étape 0). Rien de tout cela n'est accessible par l'API.
 - **RGPD** : affichage dans le restaurant, analyse d'impact, pas de reconnaissance faciale.
 
 Reste à faire avant un vrai déploiement : servir l'application web en HTTPS derrière un proxy, et sauvegarder la base.

@@ -109,9 +109,26 @@ public class Restaurant {
         measureEndedAt = null;
     }
 
+    /**
+     * Site créé avant la pose du boîtier : la mesure de `days` jours est prête mais ne commence qu'au premier
+     * signal d'une table. Sinon elle s'écoulerait sans rien mesurer et le bilan n'aurait pas de période « avant ».
+     */
+    public void awaitMeasure(int days) {
+        mode = ServiceMode.MESURE;
+        modeSince = null;
+        measureDays = days;
+        measureStartedAt = null;
+        measureEndedAt = null;
+    }
+
+    /** La mesure attend-elle encore le premier signal du boîtier ? */
+    public boolean isAwaitingMeasure() {
+        return mode == ServiceMode.MESURE && modeSince == null;
+    }
+
     /** Passe en mode actif ; si une mesure était en cours, elle se termine à `at`. */
     public void activate(Instant at) {
-        if (mode == ServiceMode.MESURE) {
+        if (mode == ServiceMode.MESURE && !isAwaitingMeasure()) {
             measureEndedAt = at;
         }
         mode = ServiceMode.ACTIF;
